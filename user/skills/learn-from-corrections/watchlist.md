@@ -16,5 +16,5 @@ skill says what an entry holds.
   water" had no name in the palette (the drawing made it from `water` at
   0.6). Why it was not caught sooner: no check reads an answer in a
   conversation, and the agent opened the drawing only after the user
-  corrected it twice. Task: `watches/tasks/2026-10-28-globe-planning/` in
-  the stem talks repo (`PLAN.md`, section 14).
+  corrected it twice. Task: `tasks/2026-10-28-water-colours/` in the stem
+  talks repo.
