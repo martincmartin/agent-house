@@ -143,7 +143,9 @@ These rules hold for all code, when you plan it, write it and review it.
   method. If two places compute the same number (a check and a quick
   pre-check, for example), make one function and call it from both. Keep a
   link between objects as a field on the object (for example, `driven` and
-  `driver`), not in a separate list of pairs.
+  `driver`), not in a separate list of pairs. Before you write a helper,
+  search the project for the same computation, and reuse or move what you
+  find.
 - When cases differ only in data, write one general component or function,
   and give each case its data declaratively (in a slide's frontmatter, a table
   or a config file), not a special component for each case. The mechanism is
