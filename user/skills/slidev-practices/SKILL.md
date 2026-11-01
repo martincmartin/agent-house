@@ -127,6 +127,10 @@ it.
   `v-click` that a slide gives the component are dropped, with no error.
   `slidev dev` hides this: only a build shows it. Put the comment inside the
   root element.
+- **A functional component without `props` passes on only `class`, `style`
+  and listeners.** Other attributes that a parent gives it (`transform`,
+  `visibility`) are dropped, with no error. Put them on a wrapper element,
+  or declare them as props.
 
 ### Slide classes and styles
 
