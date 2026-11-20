@@ -187,6 +187,12 @@ Markdown parser reads a slide's frontmatter as a thematic break and a
 paragraph. It adds a blank line after the `---` and removes the indentation from
 nested YAML keys, which breaks the slide with no error.
 
+Send every other `.md` file to Prettier's Markdown parser, with an override
+before the Slidev one: `{ "files": ["*.md"], "options": { "parser":
+"markdown" } }`. `prettier-plugin-slidev` claims every `.md` file once it is
+loaded, and formats only the frontmatter: a doc's prose stays as it is, and
+`prettier --check` passes it, with no error.
+
 ### pnpm
 
 A deck in a subdirectory of a pnpm workspace needs its own

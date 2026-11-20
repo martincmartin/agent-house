@@ -10,7 +10,12 @@
   alternatives, and at the end rank them and explain why. Prefer data and
   quantitative over qualitative.
 - In all Markdown files, use LaTeX where appropriate, both inline (single
-  dollar sign) and display/block (double dollar sign).
+  dollar sign) and display/block (double dollar sign). In math, write
+  `\ast`, not `*` (`$a^\ast$`): Prettier reads two `*` in one paragraph as
+  emphasis, also inside `$…$`, and changes them to `_`, with no error. A
+  project that formats Markdown with Prettier gets a plugin in its Prettier
+  config that refuses `*` in math, so that it runs before every format: for
+  example `scripts/prettier-math.ts` in `~/Develop/slidev/calibration`.
 - In replies, use LaTeX in the VS Code extension. In a terminal, use Unicode,
   or an artifact page for long derivations.
 
