@@ -187,11 +187,12 @@ Markdown parser reads a slide's frontmatter as a thematic break and a
 paragraph. It adds a blank line after the `---` and removes the indentation from
 nested YAML keys, which breaks the slide with no error.
 
-Send every other `.md` file to Prettier's Markdown parser, with an override
-before the Slidev one: `{ "files": ["*.md"], "options": { "parser":
-"markdown" } }`. `prettier-plugin-slidev` claims every `.md` file once it is
-loaded, and formats only the frontmatter: a doc's prose stays as it is, and
-`prettier --check` passes it, with no error.
+Load the plugin in that override only (`"plugins": ["prettier-plugin-slidev"]`
+in its options), not at the top level. Loaded at the top level, it claims every
+`.md` file, and leaves the prose of a file with no frontmatter as it is: the
+docs are not formatted, and `prettier --check` passes them, with no error. An
+override's `plugins` replace the top-level list, so name there again each
+top-level plugin that a deck needs too.
 
 ### pnpm
 
