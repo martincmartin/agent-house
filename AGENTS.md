@@ -30,16 +30,16 @@ Before you…
   user sees each edit live. A broken edit there breaks only the status line.
   Run `tools/check` before you commit, and then bring the other branches up to
   `main`.
-- **Everything in `user/` reaches all four harnesses** (Claude Code, Codex,
-  OpenCode and Pi), **except `user/<harness>/`** (`claude`, `codex`,
-  `opencode`, `pi`). Keep the shared files neutral. If a rule or a skill is
-  true for one harness only, say so in the text. Put a file in
-  `user/<harness>/` only when the harnesses' interfaces differ too much for
-  one shared file, as for a status line. `install` links each file there to
+- **Everything in `user/` reaches all five harnesses** (Claude Code, Codex,
+  OpenCode, Pi and Antigravity), **except `user/<harness>/`** (`claude`,
+  `codex`, `opencode`, `pi`, `antigravity`). Keep the shared files neutral.
+  If a rule or a skill is true for one harness only, say so in the text.
+  Put a file in `user/<harness>/` only when the harnesses' interfaces differ
+  too much for one shared file, as for a status line. `install` links each file there to
   the same path in that harness's directory (`docs/harnesses.md`).
 - **Subagents in `user/agents/` use Claude Code's format.** `install` converts
-  them for Codex and OpenCode. Do not remove a key from a subagent because one
-  harness rejects it: drop or translate it in `tools/convert-agent.py`.
+  them for Codex, OpenCode and Antigravity. If one harness rejects a key, drop
+  or translate it in `tools/convert-agent.py`. Keep it in the source subagent.
 - **`install` is idempotent.** When everything is already correct, it prints
   nothing and exits with status 0. `~/init-files/install-me` runs it, and is
   run again after a later step fails, so a correct setup must never stop it.

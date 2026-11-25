@@ -5,10 +5,11 @@ source and generated-file checks in `install`, its Claude Code plugin step,
 and the facts behind these rules.
 **Read before** you change `install` or `tools/convert-agent.py`, add a harness,
 move a link, add a subagent key, or add a file to `user/<harness>/`.
-**Tasks:** `tasks/2026-10-24-per-harness-files/` (the files for one harness).
+**Tasks:** `tasks/2026-10-24-per-harness-files/` (the files for one harness);
+`tasks/2026-11-25-antigravity/` (Antigravity CLI support).
 
-The paths below are the defaults. `install` honours each harness's own override
-variable. The text says how each fact was found. Harnesses change their search
+The paths below are the defaults. Where an override is listed, `install`
+honours it. The text says how each fact was found. Harnesses change their search
 paths often, so check again before you rely on an old fact.
 
 | Harness     | Directory (override)                     | Instructions | Skills              | Subagents                                          |
@@ -17,6 +18,7 @@ paths often, so check again before you rely on an old fact.
 | Codex       | `~/.codex` (`CODEX_HOME`)                | `AGENTS.md`  | `~/.agents/skills/` | `agents/<name>.toml`, generated                    |
 | OpenCode    | `~/.config/opencode` (`XDG_CONFIG_HOME`) | `AGENTS.md`  | `~/.agents/skills/` | `agents/<name>.md`, generated                      |
 | Pi          | `~/.pi/agent` (`PI_CODING_AGENT_DIR`)    | `AGENTS.md`  | `~/.agents/skills/` | `agents/<name>.md`, linked (no built-in subagents) |
+| Antigravity CLI | `~/.gemini/config` (no override used) | `AGENTS.md` | `~/.gemini/config/skills/` | `agents/<name>.md`, generated |
 
 `install` links each skill and each subagent one by one. It does not link a
 whole `skills/` or `agents/` directory. This is not an oversight: the harnesses
@@ -37,10 +39,10 @@ It continues with independent configuration and does not repair sources.
 
 ## Files for one harness
 
-A file in `user/<harness>/` (`claude`, `codex`, `opencode` or `pi`) reaches
-that harness only. `install` links it to the same path in the harness's
-directory: `user/claude/statusline.py` becomes `~/.claude/statusline.py`. A
-harness can have no such directory.
+A file in `user/<harness>/` (`claude`, `codex`, `opencode`, `pi` or
+`antigravity`) reaches that harness only. `install` links it to the same path
+in the harness's directory. For example, `user/claude/statusline.py` becomes
+`~/.claude/statusline.py`. A harness can have no such directory.
 
 - **One file at a time.** `install` makes each subdirectory a directory of its
   own and links the files in it, as for skills: the harness can write its own
@@ -70,11 +72,12 @@ A status line is the first case: Claude Code runs a command, Pi a TypeScript
 extension, and Codex only shows its own built-in items
 (`tasks/2026-10-24-per-harness-files/`).
 
-## Skills: one shared directory, and Claude Code's own
+## Skills: one shared directory, and harness directories
 
 Codex, OpenCode and Pi all read `~/.agents/skills`, the path of the Agent
-Skills standard. Claude Code does not, so it gets `~/.claude/skills`. This
-gives each harness one copy of each skill:
+Skills standard. Claude Code gets `~/.claude/skills`. Antigravity gets its
+documented personal skills directory, listed below. This gives each harness
+one copy of each skill:
 
 - **Codex** reads `~/.agents/skills` and `~/.codex/skills`, and lists a skill
   that is in both twice (codex-cli 0.163.0, `codex debug prompt-input`,
@@ -89,6 +92,8 @@ gives each harness one copy of each skill:
   skill of each name, with a warning
   ([skills docs](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md),
   2026-10-21; not tested, because Pi lists its skills only through a model).
+- **Antigravity CLI** uses its own personal skills directory. See
+  [Antigravity CLI](#antigravity-cli) for paths and formats.
 
 So `install` reports a link to one of our skills in `~/.codex/skills`,
 `~/.config/opencode/skills` or `~/.pi/agent/skills`: that is the old layout,
@@ -104,9 +109,10 @@ a generated variant, as for subagents.
 
 There is no shared format. The files in `user/agents/` are Claude Code
 subagents. `install` links them for Claude Code and Pi, and
-`tools/convert-agent.py` writes them for Codex and OpenCode. A comment in the
-first two lines of a generated file names its source. `install` reports a file
-with that name that it did not write, or whose source is gone, and leaves it.
+`tools/convert-agent.py` writes them for Codex, OpenCode and Antigravity.
+A comment in the first two lines of a generated file names its source.
+`install` reports a file with that name that it did not write, or whose source
+is gone, and leaves it.
 If it cannot read a generated-file comment, it reports the failed check,
 leaves the file unchanged, checks the other entries, and exits with status 1.
 
@@ -149,11 +155,58 @@ for stale generated files and temporary files.
   capability that `disallowedTools` names gets a `deny`. (Checked with
   `opencode debug agent`, which shows the rules and the tools that they turn
   on, 2026-10-21.)
+- **Antigravity** gets tool limits as instructions, as Codex does. See
+  [Antigravity CLI](#antigravity-cli) for its generated metadata and limits.
 - **The limits block tools, not actions,** in every harness. A subagent that
   keeps its shell (a reviewer keeps it, to read and run checks) can still
   write files and use the network through it. So "do not write files" is an
   instruction there, not a guarantee. For a hard limit, use the sandbox of the
   session that starts the subagent.
+
+## Antigravity CLI
+
+`install --harness antigravity` writes into `~/.gemini/config`. A default
+installation includes it too. No directory override is used: the current
+documentation does not establish one for personal customizations.
+
+- **Instructions:** `AGENTS.md`, plural, is plain Markdown without frontmatter.
+  `install` links `user/AGENTS.md` there. Antigravity also accepts global
+  `GEMINI.md` files and instruction files directly in `~/.gemini`.
+  It combines their contents, so do not add another copy of our instructions.
+  See Google's [rules documentation](https://antigravity.google/docs/rules/).
+- **Skills:** `skills/<name>/SKILL.md` uses YAML frontmatter and a Markdown
+  body. `description` is required; `name` defaults to the folder name.
+  Scripts and other resources can sit beside it. `install` links each shared
+  skill directory here. It does not also create `~/.agents/skills` for an
+  Antigravity-only installation. See Google's
+  [skills documentation](https://antigravity.google/docs/skills/).
+- **Project configuration:** use the project's `AGENTS.md` and
+  `.agents/skills/<name>/SKILL.md`. Antigravity reads the working folder and
+  its parents up to the repository root. It does not automatically load
+  instruction files below that working folder. See Google's
+  [discovery documentation](https://antigravity.google/docs/customization-discovery/).
+- **Subagents:** `agents/<name>.md` has YAML frontmatter and a Markdown prompt.
+  The converter emits Antigravity's name, description, inherited model,
+  subagent flag, and default `sandbox` command policy. It disables selection
+  as a main agent. Claude model names and tool keys are not copied.
+  Tool restrictions become explicit instructions in the prompt. They are
+  not native tool permissions. See Google's
+  [subagent documentation](https://antigravity.google/docs/subagents/).
+- **Files for this harness:** `user/antigravity/<path>` links to
+  `~/.gemini/config/<path>`, under the same ownership rules as other harnesses.
+  CLI settings live separately in `~/.gemini/antigravity-cli/settings.json`.
+  The installer does not change that file.
+- **Status line and plugins:** these need separate implementations. The
+  Claude Code status line and status-band plugin are specific to Claude Code.
+  Antigravity supports a command status line with its own session JSON; see
+  Google's [status line documentation](https://antigravity.google/docs/cli/statusline/).
+
+Checked against Google's documentation and `agy 1.5.17` on 2026-11-25.
+The task holds isolated discovery probes and validation evidence.
+`agy agent` lists selectable main agents; it does not list files whose
+`mainAgent` field is false. No model-execution test is implied by discovery
+or by plugin validation. In the CLI, use `/skills`, `/agents`, and `/context`
+to inspect the loaded configuration.
 
 ## Claude Code
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write a subagent from user/agents/ in the format of another harness.
 
-Usage: convert-agent.py codex|opencode SOURCE.md HEADER
+Usage: convert-agent.py codex|opencode|antigravity SOURCE.md HEADER
 
 SOURCE.md is a Claude Code subagent: Markdown with flat YAML frontmatter.
 HEADER is a "# ..." comment line that marks the output as generated; the
@@ -23,7 +23,7 @@ class Capability:
 
     claude_tools are the Claude Code tools that do it, opencode_permission is
     OpenCode's permission key for it, and action says it in an instruction,
-    for Codex, which has no per-agent permissions.
+    for Codex and Antigravity, which get instruction limits from this converter.
     """
 
     claude_tools: tuple[str, ...]
@@ -162,10 +162,8 @@ def toml_string(value: str) -> str:
     return f'"""\n{value}\n"""'
 
 
-def codex(fields: dict[str, str], body: str, header: str) -> str:
-    """Codex has no per-agent permissions: a custom agent runs in the sandbox of
-    the session that starts it. So the limits become an instruction.
-    """
+def restricted_body(fields: dict[str, str], body: str) -> str:
+    """Express Claude Code's tool limits as instructions for another harness."""
     allowed = allowed_capabilities(fields)
     if allowed is not None:
         actions = [capability.action for capability in allowed]
@@ -176,12 +174,19 @@ def codex(fields: dict[str, str], body: str, header: str) -> str:
         )
     elif denied := denied_capabilities(fields):
         body += f"\n\nDo not {either([capability.action for capability in denied])}."
+    return body
+
+
+def codex(fields: dict[str, str], body: str, header: str) -> str:
+    """Codex has no per-agent permissions: a custom agent runs in the sandbox of
+    the session that starts it. So the limits become an instruction.
+    """
     return "\n".join(
         [
             header,
             f"name = {toml_string(fields['name'])}",
             f"description = {toml_string(fields['description'])}",
-            f"developer_instructions = {toml_string(body)}",
+            f"developer_instructions = {toml_string(restricted_body(fields, body))}",
         ]
     )
 
@@ -217,7 +222,30 @@ def opencode(fields: dict[str, str], body: str, header: str) -> str:
     return "\n".join(lines)
 
 
-FORMATS = {"codex": codex, "opencode": opencode}
+def antigravity(fields: dict[str, str], body: str, header: str) -> str:
+    """Use Antigravity metadata and instruction limits, as for Codex.
+
+    Claude Code's model and tool names do not identify Antigravity objects.
+    Keep the inherited model and Antigravity's default shell policy.
+    """
+    return "\n".join(
+        [
+            "---",
+            header,
+            f"name: {json.dumps(fields['name'])}",
+            f"description: {json.dumps(fields['description'])}",
+            "mainAgent: false",
+            "subagent: true",
+            "model: inherit",
+            "commandExecutionPolicy: sandbox",
+            "---",
+            "",
+            restricted_body(fields, body),
+        ]
+    )
+
+
+FORMATS = {"codex": codex, "opencode": opencode, "antigravity": antigravity}
 
 
 def main() -> None:

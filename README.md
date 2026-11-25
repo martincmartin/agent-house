@@ -1,8 +1,9 @@
 # agent-house
 
 The instructions, skills and subagents that apply to all my work, for every
-coding agent: Claude Code (CLI, VS Code and cloud sessions), Codex, OpenCode and
-Pi. Project-specific rules stay in each project's own `AGENTS.md`.
+coding agent: Claude Code (CLI, VS Code and cloud sessions), Codex, OpenCode,
+Pi and Antigravity CLI (`agy`). Project-specific rules stay in each project's
+own `AGENTS.md`.
 
 - `user/AGENTS.md`: the user-level instructions
 - `user/skills/`: one directory for each skill, with its `SKILL.md`
@@ -32,8 +33,9 @@ Pi. Project-specific rules stay in each project's own `AGENTS.md`.
 ## Install
 
 ```bash
-./install                    # all four harnesses
+./install                    # all five harnesses
 ./install --harness claude   # one harness; repeat the flag for more
+./install --harness antigravity # Antigravity CLI only
 ./install --no-plugins       # no Claude Code plugins
 ```
 
@@ -49,6 +51,9 @@ Claude Code's own `claude plugin` commands; that needs the `claude` command.
 somewhere else, a real file, a dangling link), it reports it, goes on with the
 rest, and exits with status 1. Look into each report, fix it, and run `install`
 again.
+
+For Antigravity's configuration paths and subagent limits, see
+[`harnesses.md`](docs/harnesses.md#antigravity-cli).
 
 ### A laptop
 

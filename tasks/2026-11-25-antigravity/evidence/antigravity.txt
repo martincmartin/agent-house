@@ -1,0 +1,31 @@
+1.5.17
+linked /var/folders/t6/ckqzvjtj3_3f6y1nbj6gnvqr0000gn/T/tmp.ahExKOXOyG/home/.gemini/config/AGENTS.md -> /var/folders/t6/ckqzvjtj3_3f6y1nbj6gnvqr0000gn/T/tmp.ahExKOXOyG/house/user/AGENTS.md
+wrote /var/folders/t6/ckqzvjtj3_3f6y1nbj6gnvqr0000gn/T/tmp.ahExKOXOyG/home/.gemini/config/agents/probe-reviewer.md
+linked /var/folders/t6/ckqzvjtj3_3f6y1nbj6gnvqr0000gn/T/tmp.ahExKOXOyG/home/.gemini/config/skills/learn-from-corrections -> /var/folders/t6/ckqzvjtj3_3f6y1nbj6gnvqr0000gn/T/tmp.ahExKOXOyG/house/user/skills/learn-from-corrections
+linked /var/folders/t6/ckqzvjtj3_3f6y1nbj6gnvqr0000gn/T/tmp.ahExKOXOyG/home/.gemini/config/skills/python-practices -> /var/folders/t6/ckqzvjtj3_3f6y1nbj6gnvqr0000gn/T/tmp.ahExKOXOyG/house/user/skills/python-practices
+linked /var/folders/t6/ckqzvjtj3_3f6y1nbj6gnvqr0000gn/T/tmp.ahExKOXOyG/home/.gemini/config/skills/review-general -> /var/folders/t6/ckqzvjtj3_3f6y1nbj6gnvqr0000gn/T/tmp.ahExKOXOyG/house/user/skills/review-general
+linked /var/folders/t6/ckqzvjtj3_3f6y1nbj6gnvqr0000gn/T/tmp.ahExKOXOyG/home/.gemini/config/skills/review-simplify -> /var/folders/t6/ckqzvjtj3_3f6y1nbj6gnvqr0000gn/T/tmp.ahExKOXOyG/house/user/skills/review-simplify
+linked /var/folders/t6/ckqzvjtj3_3f6y1nbj6gnvqr0000gn/T/tmp.ahExKOXOyG/home/.gemini/config/skills/slidev-practices -> /var/folders/t6/ckqzvjtj3_3f6y1nbj6gnvqr0000gn/T/tmp.ahExKOXOyG/house/user/skills/slidev-practices
+linked /var/folders/t6/ckqzvjtj3_3f6y1nbj6gnvqr0000gn/T/tmp.ahExKOXOyG/home/.gemini/config/skills/typescript-practices -> /var/folders/t6/ckqzvjtj3_3f6y1nbj6gnvqr0000gn/T/tmp.ahExKOXOyG/house/user/skills/typescript-practices
+{
+  "dir": "/var/folders/t6/ckqzvjtj3_3f6y1nbj6gnvqr0000gn/T/tmp.ahExKOXOyG/plugin",
+  "manifest": ".antigravity-plugin/plugin.json",
+  "name": "agent-house-probe",
+  "agentPluginsSpec": false,
+  "components": {
+    "agents": 1,
+    "hooks": 0,
+    "mcpServers": 0,
+    "rules": 0,
+    "sidecars": 0,
+    "skills": 6
+  },
+  "findings": [
+    {
+      "severity": "note",
+      "file": ".antigravity-plugin/plugin.json",
+      "message": "no logo: the plugin shows a generic icon. Add \"logo\": \"assets/logo.svg\" (a .png, .svg, .jpg, .jpeg or .webp file inside the plugin)"
+    }
+  ]
+}
+probe-reviewer
