@@ -110,13 +110,15 @@ export function cacheOf(transcript: TranscriptState): Cache | null {
 
 // Reads what was added to the file at `path` since the last read, and adds
 // it to `transcript`, at `prices`. A file that shrank was written again: it is read from
-// the start.
+// the start. Before the first message, the file can be absent: try again on
+// the next refresh, with the same state.
 export async function readTranscript(
   $: EngineInterface,
   path: string,
   transcript: TranscriptState,
   prices: PriceList,
 ): Promise<TranscriptState> {
+  if (!(await $.fs.exists(path))) return transcript
   const { size } = await $.fs.stat(path)
   const current = size < transcript.cursor.offset ? newTranscriptState() : transcript
   while (size > current.cursor.offset) {

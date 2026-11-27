@@ -1,4 +1,4 @@
-import { expect, test } from 'claude-code/testing'
+import { expect, mock, test } from 'claude-code/testing'
 
 import type { View } from '../types'
 import {
@@ -311,6 +311,55 @@ test('a response that the transcript splits into entries counts once', () => {
   addLines(transcript, [line, line], PRICES)
   expect(transcript.costs).toEqual({ ...NO_COSTS, output: 20 })
   expect(transcript.lastModel).toBe('claude-opus-5-5')
+})
+
+test('a transcript can be absent before the first message, then appear', async ($, on) => {
+  const clock = mock.clock(on, { now: NOW * 1000 })
+  mock.env(on, { HOME: '/home/test' })
+  mock.store(on, {
+    pricingPage: { readAt: NOW * 1000, triedAt: NOW * 1000, models: modelsJson(PRICES), error: null },
+  })
+  const line = `${assistant('a', { output_tokens: 1_000_000 })}\n`
+  const usage = VIEW.usage
+  if (usage === null) throw new Error('the test needs a usage fixture')
+  let exists = false
+  let readFails = false
+  let stored: { shape: string; value: View } = { shape: 'view-3', value: { ...VIEW, usage: null } }
+  on('state.get', () => ({ value: { value: stored, version: 1 } }))
+  on('state.set', ($, e) => {
+    stored = e.value
+    return { value: { isSet: true, version: 1 } }
+  })
+  on('session.cwd', () => ({ value: '/project' }))
+  on('session.id', () => ({ value: 'new' }))
+  on('session.usage', () => ({
+    value: { ...usage, rateLimits: [...usage.rateLimits], startedAt: NOW * 1000 },
+  }))
+  on('session.start', ($, e) => ({ cwd: e.cwd }))
+  on('fs.read', () => ({ value: pricesJson(PRICES, 'test', '2026-11-26') }))
+  on('fs.exists', ($, e) => ({ value: exists && e.path.endsWith('.jsonl') }))
+  on('fs.stat', () => {
+    if (!exists) throw new Error('ENOENT: transcript has not been written')
+    if (readFails) throw new Error('EACCES: transcript is not readable')
+    return { value: { kind: 'file', size: line.length, mtimeMs: NOW * 1000, isLink: false } }
+  })
+  on('process.run', () => ({
+    value: { exitCode: 0, stdout: line, stderr: '', isStdoutTruncated: false, isStderrTruncated: false },
+  }))
+
+  await $.session.start({ cwd: '/project', surface: 'vscode', isInteractive: true })
+  await clock.settle()
+  expect(stored.value.error).toBeNull()
+  expect(stored.value.usage).toMatchObject({ context: usage.context })
+  expect(stored.value.costs).toEqual(NO_COSTS)
+  exists = true
+  await clock.advance(10_000)
+  expect(stored.value.error).toBeNull()
+  expect(stored.value.costs?.output).toBe(20)
+  // An existing file's read failure must still reach the band.
+  readFails = true
+  await clock.advance(10_000)
+  expect(stored.value.error).toMatch(/fs.stat/)
 })
 
 test('a read keeps a line still being written for the next read', () => {

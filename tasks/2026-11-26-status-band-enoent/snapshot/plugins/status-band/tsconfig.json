@@ -1,0 +1,25 @@
+{
+  // The plugin API's types are the repo's copy in plugins/claude-code.d.ts:
+  // Claude Code does not write them for an installed plugin
+  // (docs/status-band.md).
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["es2023"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "jsx": "react",
+    "jsxFactory": "h",
+    "jsxFragmentFactory": "Fragment",
+    "types": []
+  },
+  "include": ["../claude-code.d.ts", "hooks", "types", "tests"]
+}

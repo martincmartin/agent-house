@@ -6,7 +6,8 @@ API that it depends on.
 **Read before** you change the band (`plugins/status-band/`) or the repo's
 plugin list (`.claude-plugin/marketplace.json`), and read its legend too.
 **Tasks:** `tasks/2026-10-25-vscode-status/` (the options, the probe, and why
-a band with SVG bars).
+a band with SVG bars); `tasks/2026-11-26-status-band-enoent/` (refreshing
+before a transcript exists).
 
 ## What it is
 
@@ -33,7 +34,9 @@ change what the band shows, change the legend in the same change.
   Anthropic's pricing page, in Markdown.
 - `hooks/price-check.ts`: the daily read of the pricing page
   ([The prices](#the-prices)).
-- `hooks/transcript.ts`: the reads of the session's transcripts.
+- `hooks/transcript.ts`: the reads of the session's transcripts. Before the
+  first message, a transcript can be absent. The band keeps its gauges and
+  price check current, and tries the transcript again on the next refresh.
 - `hooks/register.tsx`: the hooks, and the drawing of the band.
 - `types/index.d.ts`: the state contract: what the band draws.
 - `tests/band.test.tsx`: the tests.
