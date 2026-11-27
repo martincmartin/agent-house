@@ -4,6 +4,9 @@
   Technical English, so that it is clear, unambiguous and free of AI slop. Use
   the standard's rules: 20/25-word sentence limits, one word one meaning,
   simple tenses, active voice, condition before command.
+- Before you draft, edit or review writing for a public audience, read the
+  `public-writing` skill. This includes drafts intended for publication. It
+  excludes session chat, code comments and internal project documentation.
 - If you're unsure about something, it's okay to admit it. Just say you don't
   know.
 - When asked to generate or evaluate options, explicitly consider and discuss
