@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Link the user-level agent configuration in user/ to where each coding agent
+# Install the user-level agent configuration in user/ where each coding agent
 # reads it, and install the Claude Code plugins in plugins/. See README.md and
 # docs/harnesses.md.
 #
@@ -185,7 +185,7 @@ link_each() {
     done
 }
 
-# The source subagent that the generated-file comment in the first two lines
+# The source that the generated-file comment in the first two lines
 # of the file $1 names, if it has one. Only a regular file can be one that
 # install generated, so only one is read. Return 1 if its header cannot be read.
 generated_source() {
@@ -260,7 +260,7 @@ generate_agents() {
             continue
         fi
         existing=""
-        if [[ -e "$target" ]] && ! existing="$(cat "$target")"; then
+        if [[ -e "$target" ]] && ! existing="$(< "$target")"; then
             report "$target: could not read it"
             continue
         fi
@@ -284,17 +284,71 @@ generate_agents() {
     done
 }
 
+# Compose the shared instructions and Claude prose policy. Codex keeps its
+# shared source link. Other harnesses get a generated file; only an owned
+# source link or a file generated from that source may be replaced.
+install_instructions() {
+    local harness="$1"
+    local dir="$2"
+    local source="$3"
+    local policy="$4"
+    local target="$dir/$(instructions_name "$harness")"
+    local existing_source existing content condition=""
+    if [[ "$harness" == codex ]]; then
+        make_link "$source" "$target"
+        return 0
+    fi
+    [[ -n "$policy" ]] || return 0
+    if [[ -L "$target" ]]; then
+        if [[ "$(readlink "$target")" != "$source" ]]; then
+            report "$target: links to $(readlink "$target"); expected $source"
+            return 0
+        fi
+    elif [[ -e "$target" ]]; then
+        if ! existing_source="$(generated_source "$target")"; then
+            report "$target: could not read its generated-file comment"
+            return 0
+        fi
+        if [[ "$existing_source" != "$source" ]]; then
+            report "$target: exists and was not generated from $source"
+            return 0
+        fi
+    fi
+    if [[ "$harness" != claude ]]; then
+        condition=$'The rules in this section apply only when you are a Claude model, including\nwhen you use a provider such as OpenRouter. Other models ignore this section.\n\n'
+    fi
+    if ! content="$(
+        printf '%s\n\n' "${GENERATED_PREFIX}${source}${GENERATED_SUFFIX}" &&
+        cat "$source" &&
+        printf '\n## Public prose permissions\n\n%s' "$condition" &&
+        cat "$policy"
+    )"; then
+        report "$target: could not compose its instructions"
+        return 0
+    fi
+    existing=""
+    if [[ -e "$target" ]] && ! existing="$(< "$target")"; then
+        report "$target: could not read it"
+        return 0
+    fi
+    if [[ "$content" != "$existing" ]] && write_file "$target" "$content"; then
+        echo "wrote $target"
+    fi
+}
+
 # Everything that goes in the harness's own directory. $2 is the validated
-# instruction source, or empty to skip it. Shared skills are installed later.
+# instruction source, $3 is the validated prose policy; empty skips dependent
+# instructions. Shared skills are installed later.
 install_harness() {
     local harness="$1"
     local instructions_source="$2"
+    local prose_policy_source="$3"
     local dir
     dir="$(harness_dir "$harness")"
     prepare_dir "$dir" || return 0
 
     if [[ -n "$instructions_source" ]]; then
-        make_link "$instructions_source" "$dir/$(instructions_name "$harness")"
+        install_instructions "$harness" "$dir" "$instructions_source" "$prose_policy_source"
     fi
     case "$harness" in
         codex) generate_agents "$dir" codex toml ${agents[@]+"${agents[@]}"} ;;
@@ -371,6 +425,15 @@ instructions_source=""
 if check_source_file "$USER_DIR/AGENTS.md"; then
     instructions_source="$USER_DIR/AGENTS.md"
 fi
+prose_policy_source=""
+for harness in ${harnesses:-$ALL_HARNESSES}; do
+    if [[ "$harness" != codex ]]; then
+        if check_source_file "$USER_DIR/claude-prose.md"; then
+            prose_policy_source="$USER_DIR/claude-prose.md"
+        fi
+        break
+    fi
+done
 skills=()
 if check_source_dir "$USER_DIR/skills"; then
     for source in "$USER_DIR"/skills/*; do
@@ -397,7 +460,7 @@ fi
 shared_skills=""
 claude_plugins=""
 for harness in ${harnesses:-$ALL_HARNESSES}; do
-    install_harness "$harness" "$instructions_source"
+    install_harness "$harness" "$instructions_source" "$prose_policy_source"
     if [[ "$harness" == claude ]]; then
         claude_plugins="$plugins"
     elif [[ "$harness" != antigravity ]]; then
@@ -412,6 +475,6 @@ if [[ -n "$claude_plugins" ]]; then
 fi
 
 if [[ $problems -gt 0 ]]; then
-    echo "agent-house install: $problems problem(s); nothing was removed or replaced. Look into each one, then run install again." >&2
+    echo "agent-house install: $problems problem(s); unowned files were left unchanged. Look into each one, then run install again." >&2
     exit 1
 fi

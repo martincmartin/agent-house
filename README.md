@@ -5,7 +5,9 @@ coding agent: Claude Code (CLI, VS Code and cloud sessions), Codex, OpenCode,
 Pi and Antigravity CLI (`agy`). Project-specific rules stay in each project's
 own `AGENTS.md`.
 
-- `user/AGENTS.md`: the user-level instructions
+- `user/AGENTS.md`: the shared user-level instructions
+- `user/claude-prose.md`: Claude's public-prose permissions, composed with
+  the shared instructions as described in [harnesses.md](docs/harnesses.md#user-level-instructions)
 - `user/skills/`: one directory for each skill, with its `SKILL.md`
 - `user/agents/`: one file for each subagent, in Claude Code's format. A code
   review is a skill (`review-general`, then `review-simplify`), not a subagent:
@@ -18,8 +20,8 @@ own `AGENTS.md`.
   (`.claude-plugin/marketplace.json` lists them). `plugins/status-band/` draws
   the status line's gauges above the prompt in the VS Code panel
   ([`status-band.md`](docs/status-band.md))
-- `install`: links `user/` to where each harness reads it, converts the
-  subagents, and installs the plugins
+- `install`: composes or links instructions, links skills and harness files,
+  converts subagents, and installs plugins
 - `tools/`: `convert-agent.py` and `install-plugins.py` (used by `install`),
   `test-install`, `check`, which runs every check before a commit, and
   `update-prices.ts` and `update-plugin-types`, which update a file that the
@@ -39,14 +41,19 @@ own `AGENTS.md`.
 ./install --no-plugins       # no Claude Code plugins
 ```
 
-`install` makes links that point into this checkout, so an edit here reaches
-every harness at once. Run it again after you add or remove a skill, a subagent
-or a file in `user/<harness>/`. It is idempotent: when everything is already
-correct, it prints nothing and exits with status 0. It never removes or replaces
-anything that it did not write. The only files that it rewrites are the
-subagents that it generated, when their source changed. For Claude Code, it also
-adds this checkout as a plugin marketplace and installs each plugin in it, with
-Claude Code's own `claude plugin` commands; that needs the `claude` command.
+`install` links skills and harness files to their sources in this checkout.
+Codex also gets a link to the shared instructions. Other harnesses get
+generated instructions with Claude's prose policy. After you change either
+instruction source, run `install` again to update those generated files.
+Also run it after you add or remove a skill, a subagent or a file in
+`user/<harness>/`.
+It is idempotent: when everything is already correct, it prints nothing and
+exits with status 0. It never removes or replaces anything that it did not
+write. It migrates instruction links to the shared source and rewrites its
+generated instructions and subagents when needed.
+For Claude Code, it also adds this checkout as a plugin marketplace and
+installs each plugin in it, with Claude Code's own `claude plugin` commands;
+that needs the `claude` command.
 `--no-plugins` skips this step. When something is not as expected (a link to
 somewhere else, a real file, a dangling link), it reports it, goes on with the
 rest, and exits with status 1. Look into each report, fix it, and run `install`

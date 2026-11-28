@@ -1,0 +1,23 @@
+Sequential full-validation measurements on 2026-11-27.
+Baseline commit f145fe4, no concurrent validation:
+----------------------------------------------------------------------
+Ran 31 tests in 0.004s
+
+OK
+real 19.84
+user 19.37
+sys 12.93
+
+Final sources, no concurrent validation:
+----------------------------------------------------------------------
+Ran 31 tests in 0.005s
+
+OK
+real 24.23
+user 23.22
+sys 16.34
+
+The extra installer cases exercise migration and failure preservation.
+Generated-file comparisons use Bash file reads to avoid separate cat processes.
+All checks remain enabled; no coverage was removed.
+These are single-run measurements, not a performance guarantee.

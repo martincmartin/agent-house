@@ -68,3 +68,7 @@ bash probe.sh
 The second command checks macOS's Bash and Python when they are available.
 The CLI probe needs `agy` and permission to open a localhost socket.
 It uses a temporary home and removes it when it exits.
+
+2026-11-27: [Claude prose permissions](../2026-11-27-claude-prose-permissions/PLAN.md)
+changes Antigravity's instruction file from a shared link to composed
+instructions with a Claude-only condition. Skill and subagent paths stay the same.

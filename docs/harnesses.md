@@ -1,12 +1,14 @@
 # Where each harness reads its user-level configuration
 
 **Covers:** each harness's configuration paths, the files for one harness, the
-source and generated-file checks in `install`, its Claude Code plugin step,
-and the facts behind these rules.
-**Read before** you change `install` or `tools/convert-agent.py`, add a harness,
-move a link, add a subagent key, or add a file to `user/<harness>/`.
+source and generated-file checks in `install`, the composition of model-specific
+prose permissions, its Claude Code plugin step, and the facts behind these rules.
+**Read before** you change `install`, `tools/convert-agent.py` or
+`user/claude-prose.md`, add a harness, move a link, add a subagent key, or add a
+file to `user/<harness>/`.
 **Tasks:** `tasks/2026-10-24-per-harness-files/` (the files for one harness);
-`tasks/2026-11-25-antigravity/` (Antigravity CLI support).
+`tasks/2026-11-25-antigravity/` (Antigravity CLI support);
+`tasks/2026-11-27-claude-prose-permissions/` (model-specific prose permissions).
 
 The paths below are the defaults. Where an override is listed, `install`
 honours it. The text says how each fact was found. Harnesses change their search
@@ -33,9 +35,40 @@ Before it installs configuration, `install` checks its sources once.
 The `user/skills/` and `user/agents/` directories must allow reading and
 searching. Empty directories are valid. The instruction file, each agent file,
 and each skill's `SKILL.md` must resolve to readable regular files.
+The prose-policy source is checked once when any selected harness needs it.
+A Codex-only installation does not need it.
 Source files can be links. If a source check fails, `install` reports it,
 skips what depends on that source, and exits with status 1.
 It continues with independent configuration and does not repair sources.
+
+## User-level instructions
+
+`user/AGENTS.md` holds the shared instructions. `user/claude-prose.md` holds
+Claude's permission rules for public prose. Keep that policy in this one
+source, separate from shared writing practices.
+
+- **Claude Code:** `install` composes the shared instructions and the policy
+  into its instruction file. The policy applies without a model condition.
+- **Codex:** its instruction file stays a link to the shared source. It
+  receives no Claude prose policy.
+- **OpenCode, Pi and Antigravity:** `install` composes the same sources, with
+  a condition that the policy applies only to Claude models. The condition
+  includes Claude reached through a provider such as OpenRouter. OpenRouter
+  is not an additional installer harness.
+
+These are user instructions, not enforced tool permissions. The shared
+Slidev skill reminds the model to apply its prose restrictions to speaker
+notes, narration and accompanying articles. No skill variant is needed.
+
+A generated instruction file starts with an ownership comment that names
+the shared source. `install` updates it atomically and only when its content
+changes. It also replaces an existing instruction link when that link points
+to the same shared source. A failed write preserves the previous file or link.
+Other files and links are reported and left unchanged.
+
+Run `install` again after you change either source. Skills, harness files and
+Codex's instructions still follow their source links. Generated instruction
+files and generated subagents update only when the installer runs.
 
 ## Files for one harness
 
@@ -170,7 +203,8 @@ installation includes it too. No directory override is used: the current
 documentation does not establish one for personal customizations.
 
 - **Instructions:** `AGENTS.md`, plural, is plain Markdown without frontmatter.
-  `install` links `user/AGENTS.md` there. Antigravity also accepts global
+  `install` generates it as described in [User-level instructions](#user-level-instructions).
+  Antigravity also accepts global
   `GEMINI.md` files and instruction files directly in `~/.gemini`.
   It combines their contents, so do not add another copy of our instructions.
   See Google's [rules documentation](https://antigravity.google/docs/rules/).

@@ -17,6 +17,12 @@ description: >
 Practices for every Slidev project, when you plan, write or review a deck. A
 project's own docs can add house rules on top of these.
 
+## Permission to write prose
+
+Before you draft or edit speaker notes, narration or an accompanying article,
+follow any model-specific prose restrictions in your user-level instructions.
+This includes first drafts and changes made while you work on code or visuals.
+
 ## Language for scripts
 
 - Write tests, checks and scripts in TypeScript, unless another language fits
