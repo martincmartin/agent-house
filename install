@@ -284,8 +284,7 @@ generate_agents() {
     done
 }
 
-# Compose the shared instructions and Claude prose policy. Codex keeps its
-# shared source link. Other harnesses get a generated file; only an owned
+# Compose the shared instructions and public prose policy. Only an owned
 # source link or a file generated from that source may be replaced.
 install_instructions() {
     local harness="$1"
@@ -294,10 +293,6 @@ install_instructions() {
     local policy="$4"
     local target="$dir/$(instructions_name "$harness")"
     local existing_source existing content condition=""
-    if [[ "$harness" == codex ]]; then
-        make_link "$source" "$target"
-        return 0
-    fi
     [[ -n "$policy" ]] || return 0
     if [[ -L "$target" ]]; then
         if [[ "$(readlink "$target")" != "$source" ]]; then
@@ -314,8 +309,8 @@ install_instructions() {
             return 0
         fi
     fi
-    if [[ "$harness" != claude ]]; then
-        condition=$'The rules in this section apply only when you are a Claude model, including\nwhen you use a provider such as OpenRouter. Other models ignore this section.\n\n'
+    if [[ "$harness" != claude && "$harness" != codex ]]; then
+        condition=$'These rules apply only to Claude and OpenAI GPT models (ChatGPT or Codex).\nThis includes access through providers such as OpenRouter.\nOther models ignore this section.\n\n'
     fi
     if ! content="$(
         printf '%s\n\n' "${GENERATED_PREFIX}${source}${GENERATED_SUFFIX}" &&
@@ -426,14 +421,9 @@ if check_source_file "$USER_DIR/AGENTS.md"; then
     instructions_source="$USER_DIR/AGENTS.md"
 fi
 prose_policy_source=""
-for harness in ${harnesses:-$ALL_HARNESSES}; do
-    if [[ "$harness" != codex ]]; then
-        if check_source_file "$USER_DIR/claude-prose.md"; then
-            prose_policy_source="$USER_DIR/claude-prose.md"
-        fi
-        break
-    fi
-done
+if check_source_file "$USER_DIR/public-prose.md"; then
+    prose_policy_source="$USER_DIR/public-prose.md"
+fi
 skills=()
 if check_source_dir "$USER_DIR/skills"; then
     for source in "$USER_DIR"/skills/*; do

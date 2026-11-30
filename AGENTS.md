@@ -8,7 +8,7 @@ the skills and subagents where each coding agent reads them (`README.md`).
 
 Before you…
 
-- change `install`, `tools/convert-agent.py` or `user/claude-prose.md`, add a
+- change `install`, `tools/convert-agent.py` or `user/public-prose.md`, add a
   harness, move a link, add a subagent key, or add a file to `user/<harness>/`:
   `docs/harnesses.md`
 - change the Claude Code status line (`user/claude/statusline.py`):
@@ -33,7 +33,7 @@ Before you…
   `main`.
 - **The shared instructions, skills and agents reach all five harnesses**
   (Claude Code, Codex, OpenCode, Pi and Antigravity). The prose policy in
-  `user/claude-prose.md` has model-specific installation rules
+  `user/public-prose.md` has model-specific installation rules
   (`docs/harnesses.md`). **`user/<harness>/` reaches one harness only**
   (`claude`, `codex`, `opencode`, `pi`, `antigravity`). Keep shared files neutral.
   If a rule or a skill is true for one harness only, say so in the text.

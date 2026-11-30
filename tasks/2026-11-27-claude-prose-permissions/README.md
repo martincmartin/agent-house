@@ -57,6 +57,10 @@ into the real harness directories or run a model.
 No commit, publication or installation into the real home was performed.
 Configuration tests do not establish that a model will follow the policy.
 
+2026-11-30: The policy now also applies to ChatGPT, including Codex and GPT
+models. Its source is `user/public-prose.md`. Codex receives generated
+instructions; other multi-model harnesses receive a Claude-or-GPT condition.
+
 ## Results on 2026-11-27
 
 - `tools/check` passed, including both installer test runs, Python checks,

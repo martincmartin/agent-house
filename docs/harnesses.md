@@ -4,7 +4,7 @@
 source and generated-file checks in `install`, the composition of model-specific
 prose permissions, its Claude Code plugin step, and the facts behind these rules.
 **Read before** you change `install`, `tools/convert-agent.py` or
-`user/claude-prose.md`, add a harness, move a link, add a subagent key, or add a
+`user/public-prose.md`, add a harness, move a link, add a subagent key, or add a
 file to `user/<harness>/`.
 **Tasks:** `tasks/2026-10-24-per-harness-files/` (the files for one harness);
 `tasks/2026-11-25-antigravity/` (Antigravity CLI support);
@@ -35,26 +35,25 @@ Before it installs configuration, `install` checks its sources once.
 The `user/skills/` and `user/agents/` directories must allow reading and
 searching. Empty directories are valid. The instruction file, each agent file,
 and each skill's `SKILL.md` must resolve to readable regular files.
-The prose-policy source is checked once when any selected harness needs it.
-A Codex-only installation does not need it.
+The prose-policy source is checked once. Every harness needs it, including
+a Codex-only installation.
 Source files can be links. If a source check fails, `install` reports it,
 skips what depends on that source, and exits with status 1.
 It continues with independent configuration and does not repair sources.
 
 ## User-level instructions
 
-`user/AGENTS.md` holds the shared instructions. `user/claude-prose.md` holds
-Claude's permission rules for public prose. Keep that policy in this one
-source, separate from shared writing practices.
+`user/AGENTS.md` holds the shared instructions. `user/public-prose.md` holds
+Claude's and ChatGPT's permission rules for public prose. Keep that policy
+in this one source, separate from shared writing practices.
 
-- **Claude Code:** `install` composes the shared instructions and the policy
-  into its instruction file. The policy applies without a model condition.
-- **Codex:** its instruction file stays a link to the shared source. It
-  receives no Claude prose policy.
+- **Claude Code and Codex:** `install` composes the shared instructions and
+  the policy into each instruction file. The policy applies without a model
+  condition.
 - **OpenCode, Pi and Antigravity:** `install` composes the same sources, with
-  a condition that the policy applies only to Claude models. The condition
-  includes Claude reached through a provider such as OpenRouter. OpenRouter
-  is not an additional installer harness.
+  a condition that the policy applies only to Claude and OpenAI GPT models
+  (ChatGPT or Codex). This includes access through a provider such as
+  OpenRouter. OpenRouter is not an additional installer harness.
 
 These are user instructions, not enforced tool permissions. The shared
 Slidev skill reminds the model to apply its prose restrictions to speaker
@@ -66,9 +65,9 @@ changes. It also replaces an existing instruction link when that link points
 to the same shared source. A failed write preserves the previous file or link.
 Other files and links are reported and left unchanged.
 
-Run `install` again after you change either source. Skills, harness files and
-Codex's instructions still follow their source links. Generated instruction
-files and generated subagents update only when the installer runs.
+Run `install` again after you change either source. Skills and harness files
+still follow their source links. Generated instruction files and generated
+subagents update only when the installer runs.
 
 ## Files for one harness
 

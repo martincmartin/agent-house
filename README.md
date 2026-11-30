@@ -6,8 +6,9 @@ Pi and Antigravity CLI (`agy`). Project-specific rules stay in each project's
 own `AGENTS.md`.
 
 - `user/AGENTS.md`: the shared user-level instructions
-- `user/claude-prose.md`: Claude's public-prose permissions, composed with
-  the shared instructions as described in [harnesses.md](docs/harnesses.md#user-level-instructions)
+- `user/public-prose.md`: Claude's and ChatGPT's public-prose permissions,
+  composed with the shared instructions as described in
+  [harnesses.md](docs/harnesses.md#user-level-instructions)
 - `user/skills/`: one directory for each skill, with its `SKILL.md`
 - `user/agents/`: one file for each subagent, in Claude Code's format. A code
   review is a skill (`review-general`, then `review-simplify`), not a subagent:
@@ -42,9 +43,10 @@ own `AGENTS.md`.
 ```
 
 `install` links skills and harness files to their sources in this checkout.
-Codex also gets a link to the shared instructions. Other harnesses get
-generated instructions with Claude's prose policy. After you change either
-instruction source, run `install` again to update those generated files.
+All harnesses get generated instructions with the public-prose policy.
+The policy applies to Claude and ChatGPT, including Codex and GPT models.
+After you change either instruction source, run `install` again to update
+those generated files.
 Also run it after you add or remove a skill, a subagent or a file in
 `user/<harness>/`.
 It is idempotent: when everything is already correct, it prints nothing and
