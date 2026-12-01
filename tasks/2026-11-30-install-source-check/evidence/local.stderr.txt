@@ -1,0 +1,8 @@
+agent-house install: existing configuration uses a different source checkout.
+Installed source directories:
+  /Users/martin/Develop/agent-house/main
+This installer uses:
+  /Users/martin/Develop/agent-house/work1
+No changes were made.
+Run the installer from the installed source directory:
+  /Users/martin/Develop/agent-house/main/install

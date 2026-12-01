@@ -76,3 +76,7 @@ instructions; other multi-model harnesses receive a Claude-or-GPT condition.
 
 2026-11-27: The user approved committing this task with the reviewed
 public-writing updates and regenerating all five harness configurations.
+
+2026-11-30: [The installed-source check](../2026-11-30-install-source-check/PLAN.md)
+inspects generated headers before writes. A different checkout now stops the
+whole installation before independent setup can change configuration.

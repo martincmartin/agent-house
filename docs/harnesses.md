@@ -1,14 +1,16 @@
 # Where each harness reads its user-level configuration
 
 **Covers:** each harness's configuration paths, the files for one harness, the
-source and generated-file checks in `install`, the composition of model-specific
-prose permissions, its Claude Code plugin step, and the facts behind these rules.
+source, installed-checkout and generated-file checks in `install`, the composition
+of model-specific prose permissions, its Claude Code plugin step, and the facts
+behind these rules.
 **Read before** you change `install`, `tools/convert-agent.py` or
 `user/public-prose.md`, add a harness, move a link, add a subagent key, or add a
 file to `user/<harness>/`.
 **Tasks:** `tasks/2026-10-24-per-harness-files/` (the files for one harness);
 `tasks/2026-11-25-antigravity/` (Antigravity CLI support);
-`tasks/2026-11-27-claude-prose-permissions/` (model-specific prose permissions).
+`tasks/2026-11-27-claude-prose-permissions/` (model-specific prose permissions);
+`tasks/2026-11-30-install-source-check/` (installed-checkout check).
 
 The paths below are the defaults. Where an override is listed, `install`
 honours it. The text says how each fact was found. Harnesses change their search
@@ -30,6 +32,29 @@ write their own files there (Codex `skills/.system/`, Claude Code
 Each directory that `install` writes into must be a directory of its own.
 Its parents can be links. Trailing slashes on a harness directory do not change
 this check; `/` stays `/`.
+
+## Installed source checkout
+
+Before any writes or plugin commands, `install` checks the selected harnesses'
+instruction files, skills, agents and destinations for files in `user/<harness>/`.
+It also checks shared skills when a selected harness uses them.
+Generated headers and symlink destinations identify installed source checkouts.
+A symlink counts only if that checkout has `install` and `user/AGENTS.md`.
+An ownership header still counts when its source checkout is gone.
+Relative links are resolved from their destination directories. Existing checkout
+directories are compared by physical path, so aliases identify the same source.
+
+If any identified checkout differs from this installer, it lists the sources
+and exits with status 1 before changing configuration or plugins.
+For one existing source, it gives the command to run that source's installer.
+For mixed sources or a missing installer, it asks the user to resolve the paths.
+This does not require Git metadata or a directory named `main`.
+
+The check reads known installation destinations. It does not search harness
+sessions or follow skill-directory links. Unidentified conflicts and unreadable
+headers remain subject to the ordinary checks below.
+
+## Source validation
 
 Before it installs configuration, `install` checks its sources once.
 The `user/skills/` and `user/agents/` directories must allow reading and
@@ -270,8 +295,8 @@ uses Claude Code's own commands. `--no-plugins` skips it.
   `.claude-plugin/marketplace.json`, it runs
   `claude plugin marketplace add <this checkout>`. If one with that name is
   there from another source or path, it reports it, changes nothing, and does
-  not check the plugins. So `install` run from a worktree reports the
-  marketplace of the main checkout.
+  not check the plugins. This check also detects another checkout's marketplace
+  when the configuration files do not identify a source checkout.
 - **The plugins.** It runs `claude plugin install <plugin>@<marketplace>` for
   each plugin in the marketplace that is not installed. It leaves an
   installed plugin as it is, also a disabled one: to disable a plugin is the

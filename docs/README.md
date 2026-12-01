@@ -2,8 +2,9 @@
 
 - [harnesses.md](harnesses.md): where each harness reads its instructions,
   skills and subagents, including Antigravity CLI; how `install` composes
-  model-specific prose permissions, checks sources and generated files, and
-  installs the Claude Code plugins; and the facts behind these rules
+  model-specific prose permissions, checks installed checkouts, sources and
+  generated files, and installs the Claude Code plugins; and the facts behind
+  these rules
 - [statusline.md](statusline.md): the Claude Code status line, what it shows,
   how to turn it on, and the facts about Claude Code's input behind it
 - [status-band.md](status-band.md): the status band in the VS Code panel, a

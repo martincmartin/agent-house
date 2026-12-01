@@ -202,18 +202,74 @@ generated_source() {
     return 0
 }
 
+# Collect the checkouts named by installed headers and links. A header is
+# evidence even if its source is gone. A link must point into a checkout
+# with an installer and shared instructions, not just an unrelated user/ tree.
+installed_checkouts=()
+inspect_installed_source() {
+    local target="$1"
+    local source checkout="" harness existing
+    if [[ -L "$target" ]]; then
+        source="$(readlink "$target")" || return 0
+        [[ "$source" == /* ]] || source="$(dirname "$target")/$source"
+    else
+        # Normal installation reports unreadable headers. Do not report them
+        # twice or turn a read failure into evidence of another checkout.
+        [[ -f "$target" ]] || return 0
+        source="$(generated_source "$target")" || return 0
+    fi
+    case "$source" in
+        /*/user/AGENTS.md) checkout="${source%/user/AGENTS.md}" ;;
+        /*/user/agents/*.md) checkout="${source%/user/agents/*}" ;;
+        /*/user/skills/*) checkout="${source%/user/skills/*}" ;;
+        *)
+            for harness in $ALL_HARNESSES; do
+                case "$source" in
+                    /*/user/"$harness"/*)
+                        checkout="${source%/user/"$harness"/*}"
+                        break
+                        ;;
+                esac
+            done
+            ;;
+    esac
+    [[ -n "$checkout" ]] || return 0
+    if [[ -L "$target" && ( ! -f "$checkout/install" || ! -f "$checkout/user/AGENTS.md" ) ]]; then
+        return 0
+    fi
+    for existing in ${installed_checkouts[@]+"${installed_checkouts[@]}"}; do
+        [[ "$existing" != "$checkout" ]] || return 0
+    done
+    # Compare physical directories, so links and relative paths to the same
+    # checkout do not look like separate installations.
+    if [[ -d "$checkout" ]]; then
+        checkout="$(cd "$checkout" && pwd -P)" || return 0
+    fi
+    for existing in ${installed_checkouts[@]+"${installed_checkouts[@]}"}; do
+        [[ "$existing" != "$checkout" ]] || return 0
+    done
+    installed_checkouts+=("$checkout")
+}
+
 # Link each file in the source directory $1 to the same path in the directory
 # $2, which prepare_dir has checked. It links files one by one, not a whole
 # directory, as for skills: a harness writes its own files beside them. Hidden
 # files, backups (*~), tests (test_*) and __pycache__ stay in the repo.
 link_tree() {
     local source target
+    local mode="${3:-install}"
     for source in "$1"/*; do
         target="$2/${source##*/}"
         case "${source##*/}" in
             *~ | test_* | __pycache__) continue ;;
         esac
-        if [[ -d "$source" ]]; then
+        if [[ "$mode" == inspect ]]; then
+            if [[ -d "$source" ]]; then
+                link_tree "$source" "$target" "$mode"
+            else
+                inspect_installed_source "$target"
+            fi
+        elif [[ -d "$source" ]]; then
             if check_source_dir "$source" && prepare_dir "$target"; then
                 link_tree "$source" "$target"
             fi
@@ -221,6 +277,50 @@ link_tree() {
             make_link "$source" "$target"
         fi
     done
+}
+
+# Read only the selected destinations before any directory, file or plugin
+# is changed. Do not follow skill-directory links or scan harness sessions.
+check_installed_checkouts() {
+    local harness dir target checkout current different="" shared=""
+    current="$(cd "$HOUSE" && pwd -P)"
+    for harness in ${harnesses:-$ALL_HARNESSES}; do
+        dir="$(harness_dir "$harness")"
+        inspect_installed_source "$dir/$(instructions_name "$harness")"
+        for target in "$dir/agents"/* "$dir/skills"/*; do
+            inspect_installed_source "$target"
+        done
+        if [[ -d "$USER_DIR/$harness" ]]; then
+            link_tree "$USER_DIR/$harness" "$dir" inspect
+        fi
+        case "$harness" in
+            codex | opencode | pi) shared=yes ;;
+        esac
+    done
+    if [[ -n "$shared" ]]; then
+        for target in "$SHARED_SKILLS_DIR"/*; do
+            inspect_installed_source "$target"
+        done
+    fi
+    for checkout in ${installed_checkouts[@]+"${installed_checkouts[@]}"}; do
+        [[ "$checkout" == "$current" ]] || different=yes
+    done
+    [[ -n "$different" ]] || return 0
+    {
+        echo "agent-house install: existing configuration uses a different source checkout."
+        echo "Installed source directories:"
+        printf '  %s\n' "${installed_checkouts[@]}"
+        printf 'This installer uses:\n  %s\n' "$HOUSE"
+        echo "No changes were made."
+        if [[ ${#installed_checkouts[@]} -gt 1 ]]; then
+            echo "Configuration uses multiple source directories. Resolve the conflicting paths before running install again."
+        elif [[ -f "${installed_checkouts[0]}/install" ]]; then
+            printf 'Run the installer from the installed source directory:\n  %q\n' "${installed_checkouts[0]}/install"
+        else
+            echo "The installed source directory is missing its installer. Restore it or resolve the old configuration paths before running install again."
+        fi
+    } >&2
+    return 1
 }
 
 # Codex, OpenCode and Antigravity need converted subagents, so install
@@ -414,6 +514,8 @@ while [[ $# -gt 0 ]]; do
         *) usage ;;
     esac
 done
+
+check_installed_checkouts || exit 1
 
 # The sources in user/, each checked once, before the harnesses that use them.
 instructions_source=""

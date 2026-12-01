@@ -1,0 +1,636 @@
+ok    fresh install succeeds
+ok    fresh install adds the marketplace and installs each plugin
+ok    fresh install says that it added the marketplace
+ok    fresh install says that it installed a plugin
+ok    Claude gets composed CLAUDE.md
+ok    Codex gets composed AGENTS.md
+ok    OpenCode gets composed AGENTS.md
+ok    Pi gets composed AGENTS.md
+ok    Antigravity gets composed AGENTS.md
+ok    Claude's prose policy is unconditional
+ok    Codex's prose policy is unconditional
+ok    .config/opencode/AGENTS.md limits the prose policy to Claude and GPT models
+ok    .config/opencode/AGENTS.md includes ChatGPT, Codex and provider access
+ok    .pi/agent/AGENTS.md limits the prose policy to Claude and GPT models
+ok    .pi/agent/AGENTS.md includes ChatGPT, Codex and provider access
+ok    .gemini/config/AGENTS.md limits the prose policy to Claude and GPT models
+ok    .gemini/config/AGENTS.md includes ChatGPT, Codex and provider access
+ok    no Claude AGENTS.md
+ok    skill learn-from-corrections in .claude/skills
+ok    skill learn-from-corrections in .agents/skills
+ok    skill learn-from-corrections in .gemini/config/skills
+ok    skill learn-from-corrections not in .codex/skills
+ok    skill learn-from-corrections not in .config/opencode/skills
+ok    skill learn-from-corrections not in .pi/agent/skills
+ok    skill public-writing in .claude/skills
+ok    skill public-writing in .agents/skills
+ok    skill public-writing in .gemini/config/skills
+ok    skill public-writing not in .codex/skills
+ok    skill public-writing not in .config/opencode/skills
+ok    skill public-writing not in .pi/agent/skills
+ok    skill python-practices in .claude/skills
+ok    skill python-practices in .agents/skills
+ok    skill python-practices in .gemini/config/skills
+ok    skill python-practices not in .codex/skills
+ok    skill python-practices not in .config/opencode/skills
+ok    skill python-practices not in .pi/agent/skills
+ok    skill review-general in .claude/skills
+ok    skill review-general in .agents/skills
+ok    skill review-general in .gemini/config/skills
+ok    skill review-general not in .codex/skills
+ok    skill review-general not in .config/opencode/skills
+ok    skill review-general not in .pi/agent/skills
+ok    skill review-simplify in .claude/skills
+ok    skill review-simplify in .agents/skills
+ok    skill review-simplify in .gemini/config/skills
+ok    skill review-simplify not in .codex/skills
+ok    skill review-simplify not in .config/opencode/skills
+ok    skill review-simplify not in .pi/agent/skills
+ok    skill slidev-practices in .claude/skills
+ok    skill slidev-practices in .agents/skills
+ok    skill slidev-practices in .gemini/config/skills
+ok    skill slidev-practices not in .codex/skills
+ok    skill slidev-practices not in .config/opencode/skills
+ok    skill slidev-practices not in .pi/agent/skills
+ok    skill typescript-practices in .claude/skills
+ok    skill typescript-practices in .agents/skills
+ok    skill typescript-practices in .gemini/config/skills
+ok    skill typescript-practices not in .codex/skills
+ok    skill typescript-practices not in .config/opencode/skills
+ok    skill typescript-practices not in .pi/agent/skills
+ok    subagent probe-reviewer in .claude
+ok    subagent probe-reviewer in .pi/agent
+ok    Codex subagent probe-reviewer is generated
+ok    OpenCode subagent probe-reviewer is generated
+ok    OpenCode subagent probe-reviewer has only OpenCode's keys
+ok    Antigravity subagent probe-reviewer is generated
+ok    Antigravity subagent probe-reviewer drops Claude tool keys
+ok    Antigravity gets its own files
+ok    a file for one harness is linked at its path
+ok    a subdirectory for one harness is a directory of its own
+ok    probe.txt~ stays in the repo
+ok    test_probe.txt stays in the repo
+ok    .hidden stays in the repo
+ok    __pycache__ stays in the repo
+ok    a file for one harness reaches no other harness
+ok    statusline.py for Claude is linked
+ok    prices.json for Claude is linked
+ok    skills/statusline-legend/SKILL.md for Claude is linked
+ok    test_statusline.py for Claude stays in the repo
+ok    second run succeeds
+ok    second run is silent
+ok    second run changes no file
+ok    another checkout can install from scratch
+ok    another checkout fails before installation
+ok    another checkout gets one explanation
+ok    another checkout names the installed source once
+ok    another checkout names this installer
+ok    another checkout gives a shell-quoted command
+ok    another checkout reports no changes
+ok    another checkout has no installation output
+ok    another checkout changes no destination
+ok    another checkout runs no plugin command
+ok    header identifies another checkout
+ok    header gets the checkout explanation
+ok    header creates no instructions for another harness
+ok    header runs no plugin command
+ok    removed-header identifies another checkout
+ok    removed-header gets the checkout explanation
+ok    removed-header creates no instructions for another harness
+ok    removed-header runs no plugin command
+ok    agent-header identifies another checkout
+ok    agent-header gets the checkout explanation
+ok    agent-header creates no instructions for another harness
+ok    agent-header runs no plugin command
+ok    instruction-link identifies another checkout
+ok    instruction-link gets the checkout explanation
+ok    instruction-link creates no instructions for another harness
+ok    instruction-link runs no plugin command
+ok    skill-link identifies another checkout
+ok    skill-link gets the checkout explanation
+ok    skill-link creates no instructions for another harness
+ok    skill-link runs no plugin command
+ok    shared-link identifies another checkout
+ok    shared-link gets the checkout explanation
+ok    shared-link creates no instructions for another harness
+ok    shared-link runs no plugin command
+ok    agent-link identifies another checkout
+ok    agent-link gets the checkout explanation
+ok    agent-link creates no instructions for another harness
+ok    agent-link runs no plugin command
+ok    harness-link identifies another checkout
+ok    harness-link gets the checkout explanation
+ok    harness-link creates no instructions for another harness
+ok    harness-link runs no plugin command
+ok    relative-link identifies another checkout
+ok    relative-link gets the checkout explanation
+ok    relative-link creates no instructions for another harness
+ok    relative-link runs no plugin command
+ok    mixed checkouts fail before installation
+ok    mixed checkouts list the original source
+ok    mixed checkouts list this source and the installer
+ok    mixed checkouts ask for conflict resolution
+ok    mixed checkouts do not choose a source to run
+ok    unselected harnesses and unused shared skills do not block installation
+ok    selected shared skills detect another checkout
+ok    an override destination is inspected
+ok    an override mismatch makes no shared directory
+ok    an unused default destination is ignored
+ok    an unrelated user tree does not identify a checkout
+ok    a run with files that install does not own succeeds
+ok    a run with files that install does not own is silent
+ok    --harness claude succeeds
+ok    --harness claude sets up Claude
+ok    --harness claude leaves Codex alone
+ok    a second --harness claude run succeeds
+ok    a second --harness claude run is silent
+ok    a later run for all harnesses adds the others
+ok    a later run for all harnesses succeeds
+ok    --harness antigravity succeeds
+ok    Antigravity alone installs instructions
+ok    Antigravity alone installs skills
+ok    Antigravity alone leaves the shared skills directory absent
+ok    Antigravity alone leaves other harnesses absent
+ok    Antigravity alone runs no claude command
+ok    a second Antigravity-only run succeeds
+ok    a second Antigravity-only run is silent
+ok    Antigravity preserves unrelated files without a report
+ok    Antigravity preserves its settings
+ok    Antigravity conflicts fail the run
+ok    Antigravity preserves an existing instruction file
+ok    Antigravity preserves an existing agent file
+ok    Antigravity reports an existing skill directory
+ok    Antigravity rejects a linked config directory
+ok    Antigravity writes nothing through a linked config directory
+ok    an empty-agent install without Python succeeds
+ok    an empty-agent install without Python sets up Codex
+ok    an empty-agent install without Python sets up OpenCode
+ok    an empty-agent install without Python sets up Antigravity
+ok    a second empty-agent install without Python succeeds
+ok    a second empty-agent install without Python is silent
+ok    stale files without Python fail the run
+ok    a stale Codex agent without Python is reported
+ok    a stale OpenCode agent without Python is reported
+ok    a stale Antigravity agent without Python is reported
+ok    temporary files without Python are reported
+ok    source agents without Python fail the run
+ok    source agents without Python get a clear error for each format
+ok    stale files are checked when conversion needs Python
+ok    temporary files are checked when conversion needs Python
+ok    a stale generated subagent is kept
+ok    a temporary file is kept
+ok    --no-plugins succeeds
+ok    --no-plugins reports nothing
+ok    --no-plugins runs no claude command
+ok    a run without Claude runs no claude command
+ok    a marketplace of that name from elsewhere fails
+ok    a marketplace of that name from elsewhere is reported
+ok    a marketplace of that name from elsewhere is left as it is
+ok    a run with one plugin installed succeeds
+ok    a run with one plugin installed, and disabled, installs only the other
+ok    a failed plugin install fails
+ok    a failed plugin install is reported on one line
+ok    a failed plugin install still says what was done before it
+ok    a list that is not JSON fails
+ok    a list that is not JSON is reported
+ok    a run without claude fails
+ok    a run without claude says so
+ok    a run without python3 fails
+ok    a run without python3 says that the plugins need it
+ok    overrides succeed
+ok    CLAUDE_CONFIG_DIR is used
+ok    CODEX_HOME is used
+ok    XDG_CONFIG_HOME is used
+ok    PI_CODING_AGENT_DIR is used
+ok    Claude's skills follow CLAUDE_CONFIG_DIR
+ok    overrides leave the default directories alone
+ok    two harnesses in one --harness are a usage error
+ok    --harness can be repeated
+ok    an unknown harness is a usage error
+ok    an unknown argument is a usage error
+ok    bad sources fail the run
+ok    a skill directory without SKILL.md is reported once
+ok    a source that is not a subagent is reported once
+ok    a source that is not a subagent is reported for Codex alone
+ok    missing source skills directory fails the run
+ok    missing source skills directory is reported once
+ok    missing source skills directory leaves instructions independent
+ok    invalid source skills leave agents independent
+ok    missing source skills directory is not repaired
+ok    file source skills directory fails the run
+ok    file source skills directory is reported once
+ok    file source skills directory leaves instructions independent
+ok    invalid source skills leave agents independent
+ok    file source skills directory is not repaired
+ok    dangling source skills directory fails the run
+ok    dangling source skills directory is reported once
+ok    dangling source skills directory leaves instructions independent
+ok    invalid source skills leave agents independent
+ok    dangling source skills directory is not repaired
+ok    missing source agents directory fails the run
+ok    missing source agents directory is reported once
+ok    missing source agents directory leaves instructions independent
+ok    invalid source agents leave skills independent
+ok    missing source agents directory is not repaired
+ok    file source agents directory fails the run
+ok    file source agents directory is reported once
+ok    file source agents directory leaves instructions independent
+ok    invalid source agents leave skills independent
+ok    file source agents directory is not repaired
+ok    dangling source agents directory fails the run
+ok    dangling source agents directory is reported once
+ok    dangling source agents directory leaves instructions independent
+ok    invalid source agents leave skills independent
+ok    dangling source agents directory is not repaired
+ok    missing instruction source fails the run
+ok    missing instruction source is reported once
+ok    missing instruction source creates no .claude/CLAUDE.md
+ok    missing instruction source creates no .codex/AGENTS.md
+ok    missing instruction source creates no .config/opencode/AGENTS.md
+ok    missing instruction source creates no .pi/agent/AGENTS.md
+ok    missing instruction source creates no .gemini/config/AGENTS.md
+ok    missing instruction source leaves skills independent
+ok    missing instruction source leaves agents independent
+ok    directory instruction source fails the run
+ok    directory instruction source is reported once
+ok    directory instruction source creates no .claude/CLAUDE.md
+ok    directory instruction source creates no .codex/AGENTS.md
+ok    directory instruction source creates no .config/opencode/AGENTS.md
+ok    directory instruction source creates no .pi/agent/AGENTS.md
+ok    directory instruction source creates no .gemini/config/AGENTS.md
+ok    directory instruction source leaves skills independent
+ok    directory instruction source leaves agents independent
+ok    dangling instruction source fails the run
+ok    dangling instruction source is reported once
+ok    dangling instruction source creates no .claude/CLAUDE.md
+ok    dangling instruction source creates no .codex/AGENTS.md
+ok    dangling instruction source creates no .config/opencode/AGENTS.md
+ok    dangling instruction source creates no .pi/agent/AGENTS.md
+ok    dangling instruction source creates no .gemini/config/AGENTS.md
+ok    dangling instruction source leaves skills independent
+ok    dangling instruction source leaves agents independent
+ok    fifo instruction source fails the run
+ok    fifo instruction source is reported once
+ok    fifo instruction source creates no .claude/CLAUDE.md
+ok    fifo instruction source creates no .codex/AGENTS.md
+ok    fifo instruction source creates no .config/opencode/AGENTS.md
+ok    fifo instruction source creates no .pi/agent/AGENTS.md
+ok    fifo instruction source creates no .gemini/config/AGENTS.md
+ok    fifo instruction source leaves skills independent
+ok    fifo instruction source leaves agents independent
+ok    invalid source agent types fail the run
+ok    invalid source agent directory is reported once
+ok    invalid source agent directory creates no link in .claude
+ok    invalid source agent directory creates no link in .pi/agent
+ok    invalid source agent dangling is reported once
+ok    invalid source agent dangling creates no link in .claude
+ok    invalid source agent dangling creates no link in .pi/agent
+ok    invalid source agent fifo is reported once
+ok    invalid source agent fifo creates no link in .claude
+ok    invalid source agent fifo creates no link in .pi/agent
+ok    invalid source agents leave valid agents independent
+ok    readable source file symlinks succeed
+ok    a source agent symlink is linked for Claude
+ok    a source agent symlink is converted for Codex
+ok    a second run with source file symlinks succeeds
+ok    a second run with source file symlinks is silent
+ok    a dangling link fails the run
+ok    a dangling link is reported
+ok    a dangling link is kept
+ok    a link to elsewhere fails the run
+ok    a link to elsewhere is reported
+ok    a link to elsewhere is kept
+ok    a real file fails the run
+ok    a real file is kept
+ok    a Claude AGENTS.md fails the run
+ok    a Claude AGENTS.md is kept
+ok    a Codex subagent that install did not write fails the run
+ok    a Codex subagent that install did not write is kept
+ok    a generated OpenCode subagent without a source fails the run
+ok    a generated OpenCode subagent without a source is reported
+ok    a generated OpenCode subagent without a source is kept
+ok    an OpenCode subagent linked the old way fails the run
+ok    an OpenCode subagent linked the old way is kept
+ok    a real file at a harness file's path fails the run
+ok    a real file at a harness file's path is reported
+ok    a real file at a harness file's path is kept
+ok    a file at a harness subdirectory's path fails the run
+ok    a file at a harness subdirectory's path is reported once
+ok    a file at a harness subdirectory's path does not stop the rest
+ok    a harness file whose source is gone fails the run
+ok    a harness file whose source is gone is reported
+ok    a harness file whose source is gone is kept
+ok    a dangling source file for one harness fails the run
+ok    a dangling source file for one harness is reported once
+ok    a dangling source file for one harness gets no link
+ok    a dangling source file for one harness leaves the others
+ok    a source for one harness that is not a directory fails the run
+ok    a source for one harness that is not a directory is reported once
+ok    a source for one harness that is not a directory leaves the rest
+ok    a dangling link in ~/.claude/skills fails the run
+ok    a dangling link in ~/.claude/skills is reported once
+ok    an old skill link fails the run
+ok    an old skill link is reported
+ok    an old skill link is kept
+ok    an old skill link that dangles is reported as dangling
+ok    an old skill link that dangles is reported as old
+ok    a dangling link in ~/.agents/skills fails the run
+ok    a dangling link in ~/.agents/skills is reported once
+ok    a file at ~/.agents fails the run
+ok    a file at ~/.agents is reported
+ok    a file at ~/.agents does not stop the other harnesses
+ok    a file at ~/.agents does not stop the subagents
+ok    a file at ~/.agents gets the summary
+ok    a file at ~/.agents is kept
+ok    a file at ~/.agents is reported once
+ok    a file at ~/.codex fails the run
+ok    a file at ~/.codex does not stop the shared skills
+ok    a FIFO named like a generated subagent is not read
+ok    a directory at a generated subagent's name fails the run
+ok    a directory at a generated subagent's name is reported
+ok    a directory named like a generated subagent is not read
+ok    a linked parent of a skills directory is ordinary
+ok    a linked parent of a skills directory is used
+ok    a linked skills directory fails the run
+ok    nothing is written through a linked skills directory
+ok    claude rejects a linked root with suffix ''
+ok    claude reports a linked root with suffix ''
+ok    claude writes nothing through a linked root with suffix ''
+ok    claude rejects a linked root with suffix '/'
+ok    claude reports a linked root with suffix '/'
+ok    claude writes nothing through a linked root with suffix '/'
+ok    claude rejects a linked root with suffix '///'
+ok    claude reports a linked root with suffix '///'
+ok    claude writes nothing through a linked root with suffix '///'
+ok    codex rejects a linked root with suffix ''
+ok    codex reports a linked root with suffix ''
+ok    codex writes nothing through a linked root with suffix ''
+ok    codex rejects a linked root with suffix '/'
+ok    codex reports a linked root with suffix '/'
+ok    codex writes nothing through a linked root with suffix '/'
+ok    codex rejects a linked root with suffix '///'
+ok    codex reports a linked root with suffix '///'
+ok    codex writes nothing through a linked root with suffix '///'
+ok    pi rejects a linked root with suffix ''
+ok    pi reports a linked root with suffix ''
+ok    pi writes nothing through a linked root with suffix ''
+ok    pi rejects a linked root with suffix '/'
+ok    pi reports a linked root with suffix '/'
+ok    pi writes nothing through a linked root with suffix '/'
+ok    pi rejects a linked root with suffix '///'
+ok    pi reports a linked root with suffix '///'
+ok    pi writes nothing through a linked root with suffix '///'
+ok    ordinary override directories with trailing slashes succeed
+ok    ordinary override directories with trailing slashes are used
+ok    the setup for a failed write succeeds
+ok    a failed write fails the run
+ok    a failed write is reported
+ok    a failed write keeps the old file
+ok    a failed write leaves no temporary file
+ok    the setup for an unreadable directory succeeds
+ok    an unreadable directory fails the run
+ok    an unreadable directory is reported
+ok    an unreadable directory gets the summary
+ok    source skills mode 100 fails the run
+ok    source skills mode 100 is reported once
+ok    source skills mode 100 gets the summary
+ok    source skills mode 100 leaves instructions independent
+ok    source skills mode 400 fails the run
+ok    source skills mode 400 is reported once
+ok    source skills mode 400 gets the summary
+ok    source skills mode 400 leaves instructions independent
+ok    source agents mode 100 fails the run
+ok    source agents mode 100 is reported once
+ok    source agents mode 100 gets the summary
+ok    source agents mode 100 leaves instructions independent
+ok    source agents mode 400 fails the run
+ok    source agents mode 400 is reported once
+ok    source agents mode 400 gets the summary
+ok    source agents mode 400 leaves instructions independent
+ok    unreadable source AGENTS.md fails the run
+ok    unreadable source AGENTS.md is reported once
+ok    unreadable source AGENTS.md gets the summary
+ok    unreadable instructions create no link
+ok    unreadable instructions leave agents independent
+ok    unreadable source probe-reviewer.md fails the run
+ok    unreadable source probe-reviewer.md is reported once
+ok    unreadable source probe-reviewer.md gets the summary
+ok    an unreadable source agent creates no link
+ok    an unreadable source agent leaves skills independent
+ok    unreadable source SKILL.md fails the run
+ok    unreadable source SKILL.md is reported once
+ok    unreadable source SKILL.md gets the summary
+ok    an unreadable skill creates no link
+ok    an unreadable skill leaves agents independent
+ok    unreadable generated files without sources or Python fail the run
+ok    both unreadable generated files are reported
+ok    header-read failures get the summary
+ok    other stale generated files are still checked
+ok    temporary files are still checked after header-read failures
+ok    an unreadable generated file stays unreadable
+ok    an unreadable generated file keeps its contents
+ok    an unreadable generated file stays unreadable
+ok    an unreadable generated file keeps its contents
+ok    the setup for unreadable active generated files succeeds
+ok    unreadable active generated files fail the run
+ok    unreadable active generated files get a read error
+ok    unreadable active generated files leave skills independent
+ok    an unreadable active generated file stays unreadable
+ok    an unreadable active generated file keeps its contents
+ok    an unreadable active generated file stays unreadable
+ok    an unreadable active generated file keeps its contents
+ok    legacy instruction migration succeeds
+ok    .claude/CLAUDE.md migrates from an owned link
+ok    .codex/AGENTS.md migrates from an owned link
+ok    .config/opencode/AGENTS.md migrates from an owned link
+ok    .pi/agent/AGENTS.md migrates from an owned link
+ok    .gemini/config/AGENTS.md migrates from an owned link
+ok    migration preserves the shared instruction source
+ok    instruction source updates succeed
+ok    .claude/CLAUDE.md receives both source updates
+ok    .codex/AGENTS.md receives both source updates
+ok    .config/opencode/AGENTS.md receives both source updates
+ok    .pi/agent/AGENTS.md receives both source updates
+ok    .gemini/config/AGENTS.md receives both source updates
+ok    Codex receives the shared source update
+ok    Codex receives the policy source update
+ok    updated instructions have a silent second run
+ok    link instruction conflict fails the run
+ok    link instruction conflict is reported
+ok    link instruction conflict preserves its contents
+ok    an unowned instruction link stays a link
+ok    link instruction conflict leaves skills independent
+ok    file instruction conflict fails the run
+ok    file instruction conflict is reported
+ok    file instruction conflict preserves its contents
+ok    file instruction conflict leaves skills independent
+ok    other-generated instruction conflict fails the run
+ok    other-generated instruction conflict is reported
+ok    other-generated instruction conflict preserves its contents
+ok    other-generated instruction conflict leaves skills independent
+ok    missing prose source fails the run
+ok    missing prose source is reported once
+ok    missing prose source creates no .claude/CLAUDE.md
+ok    missing prose source creates no .codex/AGENTS.md
+ok    missing prose source creates no .config/opencode/AGENTS.md
+ok    missing prose source creates no .pi/agent/AGENTS.md
+ok    missing prose source creates no .gemini/config/AGENTS.md
+ok    missing prose source leaves skills independent
+ok    missing prose source fails a Codex-only install
+ok    missing prose source is reported once for Codex alone
+ok    missing prose source creates no Codex instructions
+ok    missing prose source leaves Codex skills independent
+ok    directory prose source fails the run
+ok    directory prose source is reported once
+ok    directory prose source creates no .claude/CLAUDE.md
+ok    directory prose source creates no .codex/AGENTS.md
+ok    directory prose source creates no .config/opencode/AGENTS.md
+ok    directory prose source creates no .pi/agent/AGENTS.md
+ok    directory prose source creates no .gemini/config/AGENTS.md
+ok    directory prose source leaves skills independent
+ok    directory prose source fails a Codex-only install
+ok    directory prose source is reported once for Codex alone
+ok    directory prose source creates no Codex instructions
+ok    directory prose source leaves Codex skills independent
+ok    dangling prose source fails the run
+ok    dangling prose source is reported once
+ok    dangling prose source creates no .claude/CLAUDE.md
+ok    dangling prose source creates no .codex/AGENTS.md
+ok    dangling prose source creates no .config/opencode/AGENTS.md
+ok    dangling prose source creates no .pi/agent/AGENTS.md
+ok    dangling prose source creates no .gemini/config/AGENTS.md
+ok    dangling prose source leaves skills independent
+ok    dangling prose source fails a Codex-only install
+ok    dangling prose source is reported once for Codex alone
+ok    dangling prose source creates no Codex instructions
+ok    dangling prose source leaves Codex skills independent
+ok    fifo prose source fails the run
+ok    fifo prose source is reported once
+ok    fifo prose source creates no .claude/CLAUDE.md
+ok    fifo prose source creates no .codex/AGENTS.md
+ok    fifo prose source creates no .config/opencode/AGENTS.md
+ok    fifo prose source creates no .pi/agent/AGENTS.md
+ok    fifo prose source creates no .gemini/config/AGENTS.md
+ok    fifo prose source leaves skills independent
+ok    fifo prose source fails a Codex-only install
+ok    fifo prose source is reported once for Codex alone
+ok    fifo prose source creates no Codex instructions
+ok    fifo prose source leaves Codex skills independent
+ok    generated instruction failed-write setup succeeds
+ok    generated instruction failed write fails the run
+ok    generated instruction failed write is reported
+ok    generated instruction failed write preserves the contents
+ok    generated instruction failed write leaves no temporary file
+ok    link instruction failed-write setup succeeds
+ok    link instruction failed write fails the run
+ok    link instruction failed write is reported
+ok    link instruction failed write preserves the contents
+ok    link instruction failed write leaves no temporary file
+ok    failed migration preserves the legacy source link
+ok    unreadable prose policy fails the run
+ok    unreadable prose policy is reported once
+ok    unreadable prose policy preserves installed instructions
+ok    unreadable prose policy creates no Codex instructions
+ok    unreadable generated instructions stay unreadable
+ok    unreadable generated instructions fail the run
+ok    unreadable generated instructions are reported
+ok    unreadable generated instructions keep their contents
+ok    disallowedTools Edit denies edit
+ok    disallowedTools Edit leaves bash
+ok    a denylist keeps OpenCode's defaults for other tools
+ok    an allowlist first denies every tool, MCP tools too
+ok    an allowlist then allows read
+ok    an allowlist then allows grep
+ok    an allowlist allows no other tool
+ok    disallowedTools narrows an allowlist
+ok    model is left out
+ok    an unknown tool is an error
+ok    an unknown tool is named
+ok    spaces before a key's colon preserve the edit denial
+ok    single-quoted tool names preserve the edit denial
+ok    double-quoted tool names preserve the edit denial
+ok    comment and blank lines preserve the edit denial
+ok    unsupported or duplicate frontmatter fails: description: >
+  A folded description.
+ok    failed conversion produces no output
+ok    failed conversion names a source line
+ok    unsupported or duplicate frontmatter fails: description: |
+  A literal description.
+ok    failed conversion produces no output
+ok    failed conversion names a source line
+ok    unsupported or duplicate frontmatter fails: disallowedTools: [Write]
+ok    failed conversion produces no output
+ok    failed conversion names a source line
+ok    unsupported or duplicate frontmatter fails: disallowedTools:
+  - Write
+ok    failed conversion produces no output
+ok    failed conversion names a source line
+ok    unsupported or duplicate frontmatter fails: unknown:
+  nested: Write
+ok    failed conversion produces no output
+ok    failed conversion names a source line
+ok    unsupported or duplicate frontmatter fails: disallowedTools: Write # A comment
+ok    failed conversion produces no output
+ok    failed conversion names a source line
+ok    unsupported or duplicate frontmatter fails: disallowedTools: &tools Write
+ok    failed conversion produces no output
+ok    failed conversion names a source line
+ok    unsupported or duplicate frontmatter fails: disallowedTools: *tools
+ok    failed conversion produces no output
+ok    failed conversion names a source line
+ok    unsupported or duplicate frontmatter fails: description: "An escaped \"quote\"."
+ok    failed conversion produces no output
+ok    failed conversion names a source line
+ok    unsupported or duplicate frontmatter fails: "disallowedTools": Write
+ok    failed conversion produces no output
+ok    failed conversion names a source line
+ok    unsupported or duplicate frontmatter fails:   disallowedTools: Write
+ok    failed conversion produces no output
+ok    failed conversion names a source line
+ok    unsupported or duplicate frontmatter fails: description: An unquoted: colon.
+ok    failed conversion produces no output
+ok    failed conversion names a source line
+ok    unsupported or duplicate frontmatter fails: description: true
+ok    failed conversion produces no output
+ok    failed conversion names a source line
+ok    unsupported or duplicate frontmatter fails: description: null
+ok    failed conversion produces no output
+ok    failed conversion names a source line
+ok    unsupported or duplicate frontmatter fails: description: 123
+ok    failed conversion produces no output
+ok    failed conversion names a source line
+ok    unsupported or duplicate frontmatter fails: description: "An unclosed quote.
+ok    failed conversion produces no output
+ok    failed conversion names a source line
+ok    unsupported or duplicate frontmatter fails: description:Missing separator space.
+ok    failed conversion produces no output
+ok    failed conversion names a source line
+ok    unsupported or duplicate frontmatter fails: disallowedTools: Write
+disallowedTools: Bash
+ok    failed conversion produces no output
+ok    failed conversion names a source line
+ok    single-quoted descriptions retain quotes
+ok    double-quoted descriptions retain punctuation
+ok    the setup for unsupported frontmatter succeeds
+ok    unsupported frontmatter fails installation
+ok    unsupported frontmatter is reported
+ok    unsupported frontmatter keeps the Codex copy
+ok    unsupported frontmatter keeps the OpenCode copy
+ok    codex gets the limits as an instruction
+ok    codex gets no instruction when nothing is limited
+ok    codex gets an allowlist as an instruction
+ok    codex gets an empty allowlist as an instruction
+ok    codex rejects an unknown tool
+ok    antigravity gets the limits as an instruction
+ok    antigravity gets no instruction when nothing is limited
+ok    antigravity gets an allowlist as an instruction
+ok    antigravity gets an empty allowlist as an instruction
+ok    antigravity rejects an unknown tool
+ok    Antigravity inherits its model instead of a Claude model
+ok    Antigravity uses its default command policy
+ok    Antigravity agents remain subagents only
+skip  Codex output is valid TOML: this python3 has no tomllib (Python 3.11 or later)
+all checks passed (/bin/bash, bash 3.2.57(1)-release, Python 3.9.6)
+real 25.34
+user 12.49
+sys 9.58

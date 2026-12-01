@@ -43,6 +43,9 @@ own `AGENTS.md`.
 ```
 
 `install` links skills and harness files to their sources in this checkout.
+Run it from the checkout that the installed configuration uses. If it detects
+another source checkout, it stops before writes and reports the source paths.
+See [the checkout check](docs/harnesses.md#installed-source-checkout) for details.
 All harnesses get generated instructions with the public-prose policy.
 The policy applies to Claude and ChatGPT, including Codex and GPT models.
 After you change either instruction source, run `install` again to update

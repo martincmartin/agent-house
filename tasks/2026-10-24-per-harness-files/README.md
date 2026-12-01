@@ -9,3 +9,6 @@ the same file-tree rule to a fifth harness.
 2026-11-27: [Claude prose permissions](../2026-11-27-claude-prose-permissions/PLAN.md)
 adds composed user-level instructions while keeping the existing skill and
 harness-file links.
+
+2026-11-30: [The installed-source check](../2026-11-30-install-source-check/PLAN.md)
+inspects harness-file links before writes and stops when their checkout differs.
