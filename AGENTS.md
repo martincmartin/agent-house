@@ -1,14 +1,14 @@
 # agent-house
 
 This file is for work on this repo. The user-level instructions are in
-`user/AGENTS.md`. `install` composes or links the instructions and installs
+`user/AGENTS.md`. `install` generates the instructions and installs
 the skills and subagents where each coding agent reads them (`README.md`).
 
 ## Read before you act
 
 Before you…
 
-- change `install`, `tools/convert-agent.py` or `user/public-prose.md`, add a
+- change `install`, `tools/convert-agent.py` or `user/AGENTS.md`, add a
   harness, move a link, add a subagent key, or add a file to `user/<harness>/`:
   `docs/harnesses.md`
 - change the Claude Code status line (`user/claude/statusline.py`):
@@ -32,9 +32,9 @@ Before you…
   Run `tools/check` before you commit, and then bring the other branches up to
   `main`.
 - **The shared instructions, skills and agents reach all five harnesses**
-  (Claude Code, Codex, OpenCode, Pi and Antigravity). The prose policy in
-  `user/public-prose.md` has model-specific installation rules
-  (`docs/harnesses.md`). **`user/<harness>/` reaches one harness only**
+  (Claude Code, Codex, OpenCode, Pi and Antigravity). The public-prose
+  permissions in `user/AGENTS.md` apply to every model and harness.
+  **`user/<harness>/` reaches one harness only**
   (`claude`, `codex`, `opencode`, `pi`, `antigravity`). Keep shared files neutral.
   If a rule or a skill is true for one harness only, say so in the text.
   Put a file in `user/<harness>/` only when the harnesses' interfaces differ

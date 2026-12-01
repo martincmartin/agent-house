@@ -5,10 +5,8 @@ coding agent: Claude Code (CLI, VS Code and cloud sessions), Codex, OpenCode,
 Pi and Antigravity CLI (`agy`). Project-specific rules stay in each project's
 own `AGENTS.md`.
 
-- `user/AGENTS.md`: the shared user-level instructions
-- `user/public-prose.md`: Claude's and ChatGPT's public-prose permissions,
-  composed with the shared instructions as described in
-  [harnesses.md](docs/harnesses.md#user-level-instructions)
+- `user/AGENTS.md`: the shared user-level instructions, including public-prose
+  permissions for all models and harnesses
 - `user/skills/`: one directory for each skill, with its `SKILL.md`
 - `user/agents/`: one file for each subagent, in Claude Code's format. A code
   review is a skill (`review-general`, then `review-simplify`), not a subagent:
@@ -21,7 +19,7 @@ own `AGENTS.md`.
   (`.claude-plugin/marketplace.json` lists them). `plugins/status-band/` draws
   the status line's gauges above the prompt in the VS Code panel
   ([`status-band.md`](docs/status-band.md))
-- `install`: composes or links instructions, links skills and harness files,
+- `install`: generates instructions, links skills and harness files,
   converts subagents, and installs plugins
 - `tools/`: `convert-agent.py` and `install-plugins.py` (used by `install`),
   `test-install`, `check`, which runs every check before a commit, and
@@ -47,8 +45,8 @@ Run it from the checkout that the installed configuration uses. If it detects
 another source checkout, it stops before writes and reports the source paths.
 See [the checkout check](docs/harnesses.md#installed-source-checkout) for details.
 All harnesses get generated instructions with the public-prose policy.
-The policy applies to Claude and ChatGPT, including Codex and GPT models.
-After you change either instruction source, run `install` again to update
+The policy applies to every model and harness.
+After you change `user/AGENTS.md`, run `install` again to update
 those generated files.
 Also run it after you add or remove a skill, a subagent or a file in
 `user/<harness>/`.

@@ -80,3 +80,7 @@ public-writing updates and regenerating all five harness configurations.
 2026-11-30: [The installed-source check](../2026-11-30-install-source-check/PLAN.md)
 inspects generated headers before writes. A different checkout now stops the
 whole installation before independent setup can change configuration.
+
+2026-12-01: [Shared prose permissions](../2026-12-01-shared-prose-permissions/PLAN.md)
+move the policy into `user/AGENTS.md` for every model and harness. The separate
+`user/public-prose.md` source and model conditions are removed.

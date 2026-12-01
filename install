@@ -384,16 +384,14 @@ generate_agents() {
     done
 }
 
-# Compose the shared instructions and public prose policy. Only an owned
+# Generate instructions from the shared source. Only an owned
 # source link or a file generated from that source may be replaced.
 install_instructions() {
     local harness="$1"
     local dir="$2"
     local source="$3"
-    local policy="$4"
     local target="$dir/$(instructions_name "$harness")"
-    local existing_source existing content condition=""
-    [[ -n "$policy" ]] || return 0
+    local existing_source existing content
     if [[ -L "$target" ]]; then
         if [[ "$(readlink "$target")" != "$source" ]]; then
             report "$target: links to $(readlink "$target"); expected $source"
@@ -409,16 +407,11 @@ install_instructions() {
             return 0
         fi
     fi
-    if [[ "$harness" != claude && "$harness" != codex ]]; then
-        condition=$'These rules apply only to Claude and OpenAI GPT models (ChatGPT or Codex).\nThis includes access through providers such as OpenRouter.\nOther models ignore this section.\n\n'
-    fi
     if ! content="$(
         printf '%s\n\n' "${GENERATED_PREFIX}${source}${GENERATED_SUFFIX}" &&
-        cat "$source" &&
-        printf '\n## Public prose permissions\n\n%s' "$condition" &&
-        cat "$policy"
+        cat "$source"
     )"; then
-        report "$target: could not compose its instructions"
+        report "$target: could not generate its instructions"
         return 0
     fi
     existing=""
@@ -432,18 +425,17 @@ install_instructions() {
 }
 
 # Everything that goes in the harness's own directory. $2 is the validated
-# instruction source, $3 is the validated prose policy; empty skips dependent
+# instruction source; empty skips dependent
 # instructions. Shared skills are installed later.
 install_harness() {
     local harness="$1"
     local instructions_source="$2"
-    local prose_policy_source="$3"
     local dir
     dir="$(harness_dir "$harness")"
     prepare_dir "$dir" || return 0
 
     if [[ -n "$instructions_source" ]]; then
-        install_instructions "$harness" "$dir" "$instructions_source" "$prose_policy_source"
+        install_instructions "$harness" "$dir" "$instructions_source"
     fi
     case "$harness" in
         codex) generate_agents "$dir" codex toml ${agents[@]+"${agents[@]}"} ;;
@@ -522,10 +514,6 @@ instructions_source=""
 if check_source_file "$USER_DIR/AGENTS.md"; then
     instructions_source="$USER_DIR/AGENTS.md"
 fi
-prose_policy_source=""
-if check_source_file "$USER_DIR/public-prose.md"; then
-    prose_policy_source="$USER_DIR/public-prose.md"
-fi
 skills=()
 if check_source_dir "$USER_DIR/skills"; then
     for source in "$USER_DIR"/skills/*; do
@@ -552,7 +540,7 @@ fi
 shared_skills=""
 claude_plugins=""
 for harness in ${harnesses:-$ALL_HARNESSES}; do
-    install_harness "$harness" "$instructions_source" "$prose_policy_source"
+    install_harness "$harness" "$instructions_source"
     if [[ "$harness" == claude ]]; then
         claude_plugins="$plugins"
     elif [[ "$harness" != antigravity ]]; then

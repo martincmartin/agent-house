@@ -1,0 +1,12 @@
+All checks passed!
+2 files already formatted
+Success: no issues found in 2 source files
+All checks passed!
+2 files already formatted
+Success: no issues found in 2 source files
+----------------------------------------------------------------------
+Ran 31 tests in 0.005s
+
+OK
+all checks passed (bash, bash 5.3.20(1)-release, Python 3.15.2)
+all checks passed (/bin/bash, bash 3.2.57(1)-release, Python 3.9.6)
