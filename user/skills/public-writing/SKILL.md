@@ -94,12 +94,30 @@ Treat the reader as an intellectual peer who may lack specific domain knowledge 
 ## Technical Rigor & Accessibility
 
 - **Prefer concrete and quantitative over vague and qualitative.** Use specific numbers, estimates, comparisons, examples and exact mechanisms where they improve understanding. Explain the significance of quantities rather than merely reporting them.
-- **Establish intuition before terminology when practical.** Introduce technical vocabulary when it becomes useful, providing enough context for the reader to understand it. Prefer precision over either unnecessary jargon or excessive simplification.
+- **Establish intuition before terminology when practical.** Introduce technical vocabulary when it becomes useful, or to teach the official name, providing enough context for the reader to understand it. Prefer precision over either unnecessary jargon or excessive simplification. See "Technical terms" for which name to use and when to italicize it.
 - Include equations and technical details when they advance the central reasoning. Don't avoid mathematical complexity merely to make the writing appear accessible.
 - Distinguish observations from interpretations, facts from assumptions, and conclusions from speculation.
 - Consider plausible alternative explanations and show why they succeed or fail.
 - State uncertainty, limitations and unresolved questions plainly and proportionately. Be willing to acknowledge incorrect expectations, mistakes and incomplete understanding.
 - Be generous in recognizing other people's ingenuity and crediting their contributions. Mention personal expertise or credentials only when relevant.
+
+## Technical terms
+
+- Use the common name for a thing that has one: "axle", not "arbor". Use
+  the technical name when it is the most reasonable name: "third wheel" is
+  better than "the wheel between the second and minute hands".
+- Put a term in italics where you introduce it: "a pair of gears, whose
+  _pitch_ must match".
+- You can introduce a technical name that the text does not use again. This
+  teaches the reader the official name: "the axle (called an _arbor_)".
+- Expect the reader to need more than one exposure to learn a term. People
+  read a blog post or watch a talk for fun, not to study. So remind them of
+  a term from time to time, and put it in italics again in the reminder.
+  Remind them especially when the term comes back in a new context, after a
+  long gap or in a new part.
+- To remind the reader of a technical name that the text does not use, put
+  it in parentheses after the common name: "the center wheel's axle
+  (_arbor_)". Do this every so often, not at each use.
 
 ## Personality & Tone
 
