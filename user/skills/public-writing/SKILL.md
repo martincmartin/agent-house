@@ -3,7 +3,7 @@ name: public-writing
 description: >-
   Use when drafting, editing or reviewing public-facing writing, including
   presentations and blog posts, or checking its clarity, AI-sounding patterns,
-  punctuation or rhythm.
+  punctuation, tense or rhythm.
   Excludes session chat, code comments and internal project documentation.
 ---
 
@@ -69,6 +69,25 @@ conventions. Change text only when the change helps the reader.
   Keep the prose conversational and easy to breathe through.
 - Avoid leaning on colons as a substitute for dashes or semicolons. Let
   periods, commas and plain wording do the work.
+
+## Tense
+
+- Use present tense for what still holds now. Examples are physical or
+  biological laws, things that still exist or still work the same way,
+  image descriptions, interactive instructions and step-through figure
+  labels. Use past tense for what held only at the time: history,
+  biographies and completed events. For example, "the clock needed no oil
+  during the trial" and "the clock needs no oil" are both correct.
+- Avoid historical present in narrative prose and in headings about past
+  events. For example, write "Did Harrison Win?" or a noun phrase, not
+  "Does Harrison Win?". Historical present often reads like a screenplay or
+  plot summary, and it weakens the contrast with timeless facts.
+- Present tense is fine when the author tells the story of their own
+  investigation ("I open the case and find a second spring").
+- If a tense shift makes the timeline hard to follow, split the sentence.
+  Keep both tenses in one sentence when the timing is clear. For example,
+  "The museum acquired the clock in 1920, and it still runs today."
+- Check passages about the past for accidental tense changes.
 
 ## Core Goal & Voice
 
@@ -158,10 +177,10 @@ Treat the reader as an intellectual peer who may lack specific domain knowledge 
 
 ## Application
 
-The voice and narrative preferences describe tendencies and priorities, not
-mechanical requirements. The punctuation rules above still apply. Don't force
-every piece of writing into a discovery narrative or deliberately insert
-stylistic mannerisms.
+The tense rules and the voice and narrative preferences describe tendencies
+and priorities, not mechanical requirements. The punctuation rules above
+still apply. Don't force every piece of writing into a discovery narrative
+or deliberately insert stylistic mannerisms.
 
 Adapt the approach to the subject, audience, medium and purpose. A direct explanation may be better than an investigative narrative when there is no meaningful investigation to recount.
 
