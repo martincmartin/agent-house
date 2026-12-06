@@ -8,8 +8,9 @@ description: >
   headmatter, before you export, print or build a deck, and before you add a
   script or a test. Covers: offline and private-window browsers, fonts, one
   exported page per click, v-click classes, going back a click or a slide,
-  slide classes and .slidev-layout, CSS-transform scaling, speaker notes,
-  routes, Slidev internals, Prettier and pnpm.
+  slide classes and .slidev-layout, typography (dashes, apostrophes),
+  CSS-transform scaling, speaker notes, routes, Slidev internals, Prettier and
+  pnpm.
 ---
 
 # Slidev practices
@@ -156,6 +157,15 @@ it.
   `%BASE_URL%` and other `%…%` values are replaced only in a build. For a file
   in `public/`, write its absolute path (`/favicon.ico`): a build puts the base
   before it.
+
+### Typography
+
+Slidev's Markdown has the typographer on (a default of `unplugin-vue-markdown`):
+`--` becomes an en dash, `---` an em dash, and an apostrophe inside a word `’`.
+It leaves URLs and escapes alone. It does not reach a line that starts with a
+component (Slidev's Markdown takes it as HTML), frontmatter, or a slide's title
+as code reads it (`$slidev`, the route's `meta`). Before you build typography,
+try one slide to see what Slidev already does.
 
 ### Scaling
 
