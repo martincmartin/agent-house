@@ -125,13 +125,11 @@ is expected.
   holds for every file it matches. Name the rule and give the reason. Delete a
   disable that no longer suppresses anything. Where the tools allow, make the
   project's validation enforce this, and fail on a lint warning.
-- Never commit until the user explicitly approves the commit.
 - You usually work in a git worktree on a branch. Keep the history of `main`
   linear: before you start work that changes files, rebase on the latest
   `main`. Do not rebase for work that only reads, such as a review: it would
-  change the checkout under review. When the user approves a commit, commit on
-  your branch, rebase it on `main`, and fast-forward `main` to it. Push only
-  when the user asks.
+  change the checkout under review. A commit goes on your branch, rebase it on
+  `main`, and fast-forward `main` to it.
 
 ## Reviews
 
