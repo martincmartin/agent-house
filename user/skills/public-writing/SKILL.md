@@ -69,6 +69,13 @@ conventions. Change text only when the change helps the reader.
   Keep the prose conversational and easy to breathe through.
 - Avoid leaning on colons as a substitute for dashes or semicolons. Let
   periods, commas and plain wording do the work.
+- A comma splice (two independent clauses joined by a comma alone) is
+  acceptable in moderation. Writers and speakers use it for a light rhythm
+  or a natural pause. *The Elements of Style* allows it when the clauses are
+  short, alike in form and easy, as in "Man proposes, God disposes." When
+  you edit or review, do not report or change such a splice. Join the clauses
+  with a period or a conjunction only when they are long, unlike in form, or
+  when splices come often enough to be a habit.
 
 ## Tense
 
