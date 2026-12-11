@@ -24,6 +24,9 @@
   Slidev).
 - In replies, use LaTeX in the VS Code extension. In a terminal, use Unicode,
   or an artifact page for long derivations.
+- In Claude Code, when you start a `web-fetch` subagent, pass
+  `model: "sonnet"`. To read and summarize a page does not need a more
+  expensive model.
 
 ## Docs and tasks
 
