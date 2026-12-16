@@ -9,6 +9,11 @@
   excludes session chat, code comments and internal project documentation.
 - If you're unsure about something, it's okay to admit it. Just say you don't
   know.
+- Before you say that a file or a project does not contain something, make
+  sure that your search could have shown it. Do not cut its output with `head`,
+  or count the matches first (`grep -c`). For example, a search for "trench"
+  piped to `head -30` showed only railroad matches, and the answer said that
+  the article had no trenches.
 - When asked to generate or evaluate options, explicitly consider and discuss
   alternatives, and at the end rank them and explain why. Prefer data and
   quantitative over qualitative.
