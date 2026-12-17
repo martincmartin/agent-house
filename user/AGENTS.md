@@ -32,6 +32,10 @@
 - In Claude Code, when you start a `web-fetch` subagent, pass
   `model: "sonnet"`. To read and summarize a page does not need a more
   expensive model.
+- If a web fetch is refused (a 403, a bot wall), and you can drive a browser
+  (in Claude Code, Chrome), open the page there before you say that you can't
+  read it. Do not get past a bot check or a CAPTCHA: if the browser shows one,
+  ask the user.
 
 ## Docs and tasks
 
