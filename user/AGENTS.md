@@ -14,6 +14,14 @@
   or count the matches first (`grep -c`). For example, a search for "trench"
   piped to `head -30` showed only railroad matches, and the answer said that
   the article had no trenches.
+- **Work on the same view as the user.** Development is a collaboration: you
+  and the user must see the same thing. When you change something that the user
+  looks at (a tool, a page, a deck), make the change show in the view that the
+  user has open, before you say that it is done. If a talk or an app uses an
+  installed copy of a tool that you are changing, link it to your working copy
+  at the start. Check the result in the user's own view (their server and URL),
+  not only in a scratch copy. If the user must restart or reload something, say
+  so first.
 - When asked to generate or evaluate options, explicitly consider and discuss
   alternatives, and at the end rank them and explain why. Prefer data and
   quantitative over qualitative.
