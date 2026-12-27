@@ -6,11 +6,11 @@ description: >
   review a deck: before you edit slides.md or pages/*.md, a layout,
   global-top.vue or global-bottom.vue, a Slidev addon or theme, or the
   headmatter, before you export, print or build a deck, and before you add a
-  script or a test. Covers: offline and private-window browsers, fonts, one
-  exported page per click, v-click classes, going back a click or a slide,
-  slide classes and .slidev-layout, typography (dashes, apostrophes),
-  CSS-transform scaling, speaker notes, routes, Slidev internals, Prettier and
-  pnpm.
+  script or a test. Covers: offline and private-window browsers, fonts, icons
+  that do not show, one exported page per click, v-click classes, going back a
+  click or a slide, slide classes and .slidev-layout, typography (dashes,
+  apostrophes), CSS-transform scaling, speaker notes, routes, Slidev internals,
+  Prettier and pnpm.
 ---
 
 # Slidev practices
@@ -77,6 +77,30 @@ before you add it; it then probably goes in `public/fonts/`.
   `provider: none`.
 - **Import every weight that you use.** A missing weight fails silently: the
   browser uses the nearest weight, or fakes a bold.
+
+### Icons
+
+UnoCSS writes Slidev's icons into the deck's CSS: the `i-carbon:*` classes of
+the navigation bar and the drawing toolbar, and any `i-…` class on a slide. It
+reads them from the installed `@iconify-json/*` packages. **When the
+environment says that it runs in VS Code, it writes no icon, with no error.**
+The buttons are then empty, in `slidev dev` and in a build. The variable
+depends on the version of `@unocss/preset-icons`:
+
+- **From 66.14: `VSCODE_ESM_ENTRYPOINT`,** when it names the extension host.
+  Claude Code's VS Code extension passes it to each command that it runs. So a
+  deck that an agent builds there has no icons, and the same command in a
+  terminal is right.
+- **Up to 66.13: `VSCODE_CWD`,** with any value.
+
+For one command, use `env -u VSCODE_ESM_ENTRYPOINT -u VSCODE_CWD pnpm build`.
+To fix a deck, delete the variable in the `config` hook of a plugin, in the
+Vite config of the deck or its theme. For example, `iconsUnderVsCode` in
+`themes/house/vite.config.mts` in `~/Develop/slidev/stem/main`.
+
+To check a deck, look for an element with an `i-…` class whose computed
+`mask-image` and `background-image` are both `none`. For example, `emptyIcons`
+in `tools/smokecheck.ts` in the same repo.
 
 ### Export and print: one page for each click
 
